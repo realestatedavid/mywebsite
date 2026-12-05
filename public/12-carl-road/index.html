@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>12 Carl Road, Arlington · New construction · David Tran</title>
-  <meta name="description" content="New construction at 12 Carl Road, Arlington, MA. 4 bedrooms, 4 full baths across three levels. Photos, floor plans and showings.">
+  <title>12 Carl Road, Arlington · New construction</title>
+  <meta name="description" content="New construction at 12 Carl Road, Arlington, MA. 4 bedrooms, 4 full baths, about 2,488 sq ft across three levels. Photos, floor plans and showings.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="12 Carl Road, Arlington · New construction">
-  <meta property="og:description" content="4 bedrooms · 4 full baths · 3 levels. Photos, floor plans and showings.">
+  <meta property="og:description" content="4 bedrooms · 4 full baths · 2,488 sq ft. Photos, floor plans and showings.">
   <meta property="og:url" content="https://www.bostondavid.com/12-carl-road/">
   <meta property="og:image" content="https://www.bostondavid.com/12-carl-road/photos/01.webp">
   <meta name="twitter:card" content="summary_large_image">
@@ -39,20 +39,15 @@
     :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
     .wrap { max-width: 1180px; margin-inline: auto; padding-inline: var(--pad); }
 
-    /* Header */
-    .top { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.92); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--line); }
-    .top .wrap { height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .wordmark { font: 600 1.02rem/1 var(--display); letter-spacing: .11em; text-transform: uppercase; text-decoration: none; }
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 600; font-size: .95rem; text-decoration: none; cursor: pointer; transition: background .15s, transform .1s; -webkit-tap-highlight-color: transparent; }
     .btn:hover { background: #33332f; }
     .btn:active { transform: scale(.98); }
     .btn svg { width: 18px; height: 18px; flex: none; }
     .btn.ghost { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
     .btn.ghost:hover { background: var(--soft); }
-    .top .btn { min-height: 40px; padding: 0 16px; font-size: .88rem; }
 
     /* Hero mosaic */
-    .hero { padding-top: clamp(0px, 2vw, 22px); }
+    .hero { padding-top: clamp(0px, 3vw, 28px); }
     .mosaic { position: relative; display: grid; gap: 8px; grid-template-columns: 1fr; }
     .mosaic button { position: relative; display: block; padding: 0; border: 0; background: var(--soft); cursor: zoom-in; overflow: hidden; }
     .mosaic img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
@@ -137,7 +132,6 @@
     .bar .meta span { display: block; color: var(--muted); font-size: .8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .bar .btn { flex: none; }
     @media (min-width: 900px) { .bar { display: none; } }
-    @media (max-width: 899px) { .top .btn { display: none; } }
 
     /* Dialog shared */
     dialog { padding: 0; border: 0; max-width: none; max-height: none; }
@@ -145,32 +139,6 @@
     .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; border-radius: 999px; background: transparent; cursor: pointer; }
     .icon-btn svg { width: 22px; height: 22px; }
 
-    /* Showing sheet */
-    #showing { width: min(440px, 100vw); margin: auto; border-radius: 20px; background: #fff; color: var(--ink); box-shadow: 0 20px 60px rgba(0,0,0,.25); }
-    #showing[open] { animation: rise .22s ease-out; }
-    .sheet:focus { outline: none; }
-    .sheet { padding: 22px 22px calc(22px + env(safe-area-inset-bottom)); }
-    .sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-    .sheet-head .icon-btn { margin: -10px -10px 0 0; }
-    .sheet h2 { font: 600 1.5rem/1.15 var(--display); letter-spacing: -.035em; }
-    .sheet .sub { margin-top: 4px; color: var(--muted); font-size: .94rem; }
-    .agent { display: flex; align-items: center; gap: 12px; margin-top: 18px; padding: 12px; border-radius: 12px; background: var(--soft); }
-    .avatar { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 999px; background: var(--ink); color: #fff; font: 600 .95rem/1 var(--display); letter-spacing: .02em; flex: none; }
-    .agent b { display: block; font-weight: 600; }
-    .agent span { color: var(--muted); font-size: .88rem; }
-    .sheet label { display: block; margin-top: 16px; font-weight: 600; font-size: .9rem; }
-    .sheet textarea { display: block; width: 100%; min-height: 104px; margin-top: 6px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; font: 400 16px/1.45 var(--body); color: var(--ink); resize: vertical; background: #fff; }
-    .sheet textarea:focus { outline: 2px solid var(--ink); outline-offset: 0; border-color: transparent; }
-    .sheet .btn { width: 100%; margin-top: 16px; min-height: 52px; font-size: 1rem; }
-    .sheet .alt { display: flex; justify-content: center; gap: 18px; margin-top: 12px; font-size: .9rem; }
-    .sheet .alt a, .sheet .alt button { border: 0; background: none; padding: 6px 2px; color: var(--muted); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-    .sheet .copied { color: var(--ink); text-decoration: none; }
-    @media (max-width: 599px) {
-      #showing { width: 100vw; margin: auto 0 0; border-radius: 20px 20px 0 0; }
-      #showing[open] { animation: up .25s ease-out; }
-    }
-    @keyframes rise { from { opacity: 0; transform: translateY(10px) scale(.98); } }
-    @keyframes up { from { transform: translateY(100%); } }
 
     /* Lightbox */
     #viewer { width: 100vw; height: 100dvh; margin: 0; background: #0d0d0c; color: #fff; }
@@ -198,13 +166,6 @@
   </style>
 </head>
 <body>
-  <header class="top">
-    <div class="wrap">
-      <a class="wordmark" href="https://www.bostondavid.com/" aria-label="David Tran Real Estate home">David Tran</a>
-      <button class="btn" type="button" data-showing>Schedule a showing</button>
-    </div>
-  </header>
-
   <main>
     <section class="hero" aria-label="Photos">
       <div class="wrap">
@@ -230,17 +191,17 @@
         <dl class="facts">
           <div><dt>Bedrooms</dt><dd>4</dd></div>
           <div><dt>Bathrooms</dt><dd>4</dd></div>
-          <div><dt>Levels</dt><dd>3</dd></div>
+          <div><dt>Sq ft</dt><dd>2,488</dd></div>
         </dl>
         <p class="goal">Coming to market within the next month or so.</p>
       </div>
-      <aside class="cta-card" aria-label="Schedule a showing">
+      <aside class="cta-card" aria-label="Text David to see it">
         <h2>Want to see it?</h2>
         <p>Text David and he'll set up a time.</p>
-        <button class="btn" type="button" data-showing>
+        <a class="btn" href="sms:+17816001231?&amp;body=Hi%20David%2C%20I%27d%20like%20to%20schedule%20a%20showing%20at%2012%20Carl%20Road%20in%20Arlington." data-text-david>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>
-          Schedule a showing
-        </button>
+          Text David
+        </a>
         <span class="phone">or call <a href="tel:+17816001231">(781) 600-1231</a></span>
       </aside>
     </section>
@@ -274,7 +235,7 @@
           </button>
           <div>
             <p class="plan-rooms" id="plan-rooms"></p>
-            <p class="plan-note">Floor plans by CubiCasa. Measurements are approximate.</p>
+            <p class="plan-note">Floor plans by CubiCasa. About 2,488 sq ft total (1,824 above grade, 664 finished lower level). Measurements are approximate.</p>
           </div>
         </div>
       </div>
@@ -289,8 +250,8 @@
 
     <section class="wrap contact" aria-labelledby="contact-h">
       <h2 id="contact-h">See 12 Carl Road in person</h2>
-      <p>Showings go straight through David's cell.</p>
-      <button class="btn" type="button" data-showing>Schedule a showing</button>
+      <p>Text David to set up a time.</p>
+      <a class="btn" href="sms:+17816001231?&amp;body=Hi%20David%2C%20I%27d%20like%20to%20schedule%20a%20showing%20at%2012%20Carl%20Road%20in%20Arlington." data-text-david><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>Text David</a>
     </section>
 
     <footer class="wrap disclosure">
@@ -299,38 +260,10 @@
     </footer>
   </main>
 
-  <div class="bar" aria-label="Schedule a showing">
-    <div class="meta"><b>12 Carl Road</b><span>4 bed · 4 bath</span></div>
-    <button class="btn" type="button" data-showing>Schedule a showing</button>
+  <div class="bar" aria-label="Text David to see it">
+    <div class="meta"><b>12 Carl Road</b><span>4 bed · 4 bath · 2,488 sq ft</span></div>
+    <a class="btn" href="sms:+17816001231?&amp;body=Hi%20David%2C%20I%27d%20like%20to%20schedule%20a%20showing%20at%2012%20Carl%20Road%20in%20Arlington." data-text-david><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>Text David</a>
   </div>
-
-  <dialog id="showing" aria-labelledby="showing-h">
-    <form class="sheet" method="dialog" tabindex="-1" autofocus>
-      <div class="sheet-head">
-        <div>
-          <h2 id="showing-h">Schedule a showing</h2>
-          <p class="sub">Your text goes straight to David's cell.</p>
-        </div>
-        <button class="icon-btn" value="close" aria-label="Close">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-        </button>
-      </div>
-      <div class="agent">
-        <div class="avatar" aria-hidden="true">DT</div>
-        <div><b>David Tran</b><span>(781) 600-1231</span></div>
-      </div>
-      <label for="msg">Your message</label>
-      <textarea id="msg" rows="4">Hi David, I'd like to schedule a showing at 12 Carl Road in Arlington.</textarea>
-      <a class="btn" id="send" href="sms:+17816001231">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>
-        Text David
-      </a>
-      <div class="alt">
-        <a href="tel:+17816001231">Call instead</a>
-        <button type="button" id="copy">Copy number</button>
-      </div>
-    </form>
-  </dialog>
 
   <dialog id="viewer" aria-label="Photo viewer">
     <div class="lb">
@@ -347,21 +280,20 @@
       </div>
       <div class="lb-bottom">
         <div class="cap"><b id="lb-title"></b><span id="lb-note"></span></div>
-        <button class="btn" type="button" data-showing>Schedule a showing</button>
+        <a class="btn" href="sms:+17816001231?&amp;body=Hi%20David%2C%20I%27d%20like%20to%20schedule%20a%20showing%20at%2012%20Carl%20Road%20in%20Arlington." data-text-david><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>Text David</a>
       </div>
     </div>
   </dialog>
 
   <script>
     const TITLES = ["Front elevation", "Front from the left", "Front from the sidewalk", "Front and driveway", "Side elevation", "Side entry", "Front entry", "Main living area", "Open main level", "Living area toward kitchen", "Built-ins by entry", "Hallway", "Corner room", "Bathroom with wood vanity", "Kitchen toward entry", "Kitchen sink run", "Island from the living area", "Kitchen and island", "Kitchen toward staircase", "Island and open plan", "Room and hallway", "Staircase", "Room facing window", "Room and double closet", "Bath and tub", "Sunlit room", "Room with double closet", "Sunny room", "Sunny room, second view", "Sunny room toward hall", "Walk-in closet", "Bathroom by the window", "Tiled shower", "Upstairs landing", "Upstairs hallway", "Bath vanity", "Lower level from entry", "Lower level and closets", "Lower level toward stairs", "Lower level, wide view", "Upper staircase", "Deck toward house", "Yard beneath deck", "Rear deck and stairs", "Rear elevation", "Deck and wooded view"];
-    const PHONE = "+17816001231";
     const pad = (n) => String(n).padStart(2, "0");
     const PHOTOS = TITLES.map((title, i) => ({ src: `./photos/${pad(i + 1)}.webp`, title, note: "Rendering of the planned finish" }));
     const PLANS = {
       first: { src: "./plans/first.webp", alt: "First floor plan", w: 1400, h: 2287, title: "1st floor", rooms: "<strong>1st floor:</strong> foyer, living room, dining area, kitchen, bedroom and full bath." },
       second: { src: "./plans/second.webp", alt: "Second floor plan", w: 1400, h: 2237, title: "2nd floor", rooms: "<strong>2nd floor:</strong> primary bedroom with walk-in closet, two more bedrooms and two full baths." },
       basement: { src: "./plans/basement.webp", alt: "Lower level plan", w: 1400, h: 1999, title: "Lower level", rooms: "<strong>Lower level:</strong> open finished space, full bath and utility room." },
-      all: { src: "./plans/all.webp", alt: "Floor plans for all three levels", w: 1400, h: 803, title: "All levels", rooms: "<strong>All levels:</strong> 4 bedrooms and 4 full baths across three levels." },
+      all: { src: "./plans/all.webp", alt: "Floor plans for all three levels", w: 1400, h: 803, title: "All levels", rooms: "<strong>All levels:</strong> 4 bedrooms and 4 full baths across three levels, about 2,488 sq ft." },
     };
 
     // Gallery grid
@@ -441,27 +373,6 @@
     const planItems = () => ["first", "second", "basement", "all"].map((k) => ({ src: PLANS[k].src, title: PLANS[k].title, note: "Floor plan by CubiCasa · approximate" }));
     document.getElementById("plan-open").onclick = () => openViewer(planItems(), ["first", "second", "basement", "all"].indexOf(currentPlan), true);
 
-    // Showing sheet: opens the phone's Messages app with the text ready to send
-    const sheet = document.getElementById("showing");
-    const msg = document.getElementById("msg");
-    const send = document.getElementById("send");
-    const smsHref = () => `sms:${PHONE}?&body=${encodeURIComponent(msg.value.trim())}`;
-    const syncHref = () => { send.href = smsHref(); };
-    msg.addEventListener("input", syncHref);
-    syncHref();
-    document.addEventListener("click", (e) => {
-      if (!e.target.closest("[data-showing]")) return;
-      if (viewer.open) viewer.close();
-      sheet.showModal();
-      requestAnimationFrame(() => { if (matchMedia("(hover: hover)").matches) { msg.focus(); msg.setSelectionRange(msg.value.length, msg.value.length); } });
-    });
-    sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); });
-    const copyBtn = document.getElementById("copy");
-    copyBtn.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText("(781) 600-1231"); copyBtn.textContent = "Copied"; copyBtn.classList.add("copied"); }
-      catch { copyBtn.textContent = "(781) 600-1231"; }
-      setTimeout(() => { copyBtn.textContent = "Copy number"; copyBtn.classList.remove("copied"); }, 2200);
-    });
   </script>
 </body>
 </html>
