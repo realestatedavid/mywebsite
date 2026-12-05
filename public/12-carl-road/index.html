@@ -46,32 +46,27 @@
     .btn.ghost { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
     .btn.ghost:hover { background: var(--soft); }
 
-    /* Hero mosaic */
-    .hero { padding-top: clamp(0px, 3vw, 28px); }
-    .mosaic { position: relative; display: grid; gap: 8px; grid-template-columns: 1fr; }
-    .mosaic button { position: relative; display: block; padding: 0; border: 0; background: var(--soft); cursor: zoom-in; overflow: hidden; }
-    .mosaic img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
-    .mosaic button:hover img { transform: scale(1.02); }
-    .mosaic .main { aspect-ratio: 3 / 2; }
-    .mosaic .side { display: none; }
-    .mosaic .all-photos { position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: rgba(255,255,255,.95); color: var(--ink); font-weight: 600; font-size: .86rem; box-shadow: 0 2px 10px rgba(0,0,0,.15); cursor: pointer; }
+    /* Cover */
+    .cover { position: relative; height: clamp(440px, 64svh, 620px); background: #2a2a27; color: #fff; overflow: hidden; }
+    .cover-photo { position: absolute; inset: 0; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+    .cover-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+    .cover-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,10,9,.78) 0%, rgba(10,10,9,.42) 30%, rgba(10,10,9,0) 56%); pointer-events: none; }
+    .cover-text { position: absolute; left: 0; right: 0; bottom: 0; padding-bottom: clamp(22px, 4vw, 48px); pointer-events: none; }
+    .cover .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cover .tag { display: inline-flex; align-items: center; min-height: 28px; padding: 0 11px; border-radius: 999px; background: #fff; color: var(--ink); font-size: .78rem; font-weight: 600; letter-spacing: .02em; }
+    .cover .tag.soft { background: rgba(10,10,9,.5); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.4); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .cover h1 { margin-top: 12px; font: 600 clamp(2.7rem, 8vw, 5.6rem)/.95 var(--display); letter-spacing: -.055em; text-shadow: 0 2px 18px rgba(0,0,0,.25); }
+    .cover .addr { margin-top: 8px; font-size: clamp(1.05rem, 2.2vw, 1.4rem); color: rgba(255,255,255,.92); }
+    .all-photos { position: absolute; top: max(14px, env(safe-area-inset-top)); right: 14px; display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: rgba(255,255,255,.95); color: var(--ink); font-weight: 600; font-size: .86rem; box-shadow: 0 2px 10px rgba(0,0,0,.18); cursor: pointer; }
     .all-photos svg { width: 16px; height: 16px; }
     @media (min-width: 760px) {
-      .mosaic { grid-template-columns: 2fr 1fr 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); height: min(62vh, 560px); border-radius: var(--radius); overflow: hidden; }
-      .mosaic .main { grid-row: 1 / 3; aspect-ratio: auto; }
-      .mosaic .side { display: block; }
-      .mosaic .all-photos { right: 16px; bottom: 16px; }
+      .cover { height: min(88vh, 860px); }
+      .all-photos { top: 22px; right: var(--pad); }
     }
-    @media (max-width: 759px) { .hero .wrap { padding-inline: 0; } }
 
     /* Intro */
     .intro { display: grid; gap: 28px; padding-block: clamp(22px, 4vw, 44px) clamp(26px, 4vw, 48px); border-bottom: 1px solid var(--line); }
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tag { display: inline-flex; align-items: center; min-height: 28px; padding: 0 11px; border-radius: 999px; background: var(--ink); color: #fff; font-size: .78rem; font-weight: 600; letter-spacing: .02em; }
-    .tag.soft { background: var(--soft); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
-    h1 { margin-top: 14px; font: 600 clamp(2.5rem, 7vw, 4.6rem)/1 var(--display); letter-spacing: -.055em; }
-    .addr { margin-top: 6px; color: var(--muted); font-size: clamp(1rem, 2vw, 1.15rem); }
-    .facts { display: flex; flex-wrap: wrap; margin-top: 20px; border-block: 1px solid var(--line); }
+    .facts { display: flex; flex-wrap: wrap; margin-top: 0; border-block: 1px solid var(--line); }
     .facts div { flex: 1 1 0; min-width: 90px; padding: 13px 0; }
     .facts div + div { padding-left: 16px; border-left: 1px solid var(--line); }
     .facts dt { color: var(--muted); font-size: .8rem; }
@@ -167,27 +162,23 @@
 </head>
 <body>
   <main>
-    <section class="hero" aria-label="Photos">
-      <div class="wrap">
-        <div class="mosaic">
-          <button class="main" type="button" data-open="0" aria-label="Open photo 1 of 46, front of the house"><img src="./photos/01.webp" alt="Front of 12 Carl Road, a white two-story home with black windows" width="1536" height="1024" fetchpriority="high"></button>
-          <button class="side" type="button" data-open="17" aria-label="Open kitchen photo"><img src="./thumbs/18.webp" alt="White kitchen with island" loading="lazy"></button>
-          <button class="side" type="button" data-open="9" aria-label="Open main level photo"><img src="./thumbs/10.webp" alt="Open main level with staircase" loading="lazy"></button>
-          <button class="side" type="button" data-open="21" aria-label="Open staircase photo"><img src="./thumbs/22.webp" alt="Staircase with black balusters" loading="lazy"></button>
-          <button class="side" type="button" data-open="45" aria-label="Open deck photo"><img src="./thumbs/46.webp" alt="Rear deck overlooking the trees" loading="lazy"></button>
-          <button class="all-photos" type="button" data-open="0">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-            All 46 photos
-          </button>
+    <header class="cover">
+      <button class="cover-photo" type="button" data-open="0" aria-label="Open photo 1 of 46, front of the house"><img src="./photos/01.webp" alt="Front of 12 Carl Road, a white two-story home with black windows" width="1536" height="1024" fetchpriority="high"></button>
+      <div class="cover-text">
+        <div class="wrap">
+          <div class="tags"><span class="tag">New construction</span><span class="tag soft">Coming soon</span></div>
+          <h1 id="address">12 Carl Road</h1>
+          <p class="addr">Arlington, MA 02474</p>
         </div>
       </div>
-    </section>
+      <button class="all-photos" type="button" data-open="0">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        All 46 photos
+      </button>
+    </header>
 
-    <section class="wrap intro" aria-labelledby="address">
+    <section class="wrap intro" aria-label="Home facts">
       <div>
-        <div class="tags"><span class="tag">New construction</span><span class="tag soft">Coming soon</span></div>
-        <h1 id="address">12 Carl Road</h1>
-        <p class="addr">Arlington, MA 02474</p>
         <dl class="facts">
           <div><dt>Bedrooms</dt><dd>4</dd></div>
           <div><dt>Bathrooms</dt><dd>4</dd></div>
