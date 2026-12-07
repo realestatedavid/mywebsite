@@ -160,8 +160,10 @@ const CASE_STUDIES: CaseStudy[] = [
     summary: 'We support investors across the full cycle, from finding the right opportunity to planning the resale strategy that helps protect margin on the way out.',
     audience: 'Acquisition + resale support',
     location: 'Massachusetts',
+    image: '/images/flips/belmont-ave-lynn-kitchen.jpg',
+    secondaryImage: '/images/flips/belmont-ave-lynn-living.jpg',
     imageLabel: 'Investor Flip Property Gallery',
-    imageHint: 'Add before-and-after property photos, sold examples, and deal numbers here.',
+    imageHint: 'Finished flip at 51 Belmont Ave, Lynn.',
     metrics: [
       { value: '60% Avg.', label: 'Cash-on-cash return' },
       { value: 'Buy + Sell', label: 'Full-cycle support' },
@@ -180,6 +182,7 @@ const CASE_STUDIES: CaseStudy[] = [
         buyPrice: '$153K',
         sellPrice: '$285K',
         profit: '$132K',
+        image: '/images/flips/school-st-lowell-kitchen.jpg',
       },
       {
         address: '79 Dana St, Unit 3',
@@ -187,6 +190,7 @@ const CASE_STUDIES: CaseStudy[] = [
         buyPrice: '$475K',
         sellPrice: '$550K',
         profit: '$75K',
+        image: '/images/flips/dana-st-cambridge.jpg',
       },
       {
         address: '51 Belmont Ave',
@@ -194,6 +198,7 @@ const CASE_STUDIES: CaseStudy[] = [
         buyPrice: '$445K',
         sellPrice: '$600K',
         profit: '$155K',
+        image: '/images/flips/belmont-ave-lynn.jpg',
       },
     ],
   },
@@ -998,7 +1003,7 @@ export default function App() {
                             className="rounded-[24px] border border-black/8 bg-white overflow-hidden text-left"
                           >
                             {example.image ? (
-                              <img src={example.image} alt={example.address} className="w-full aspect-video object-cover" />
+                              <img src={example.image} alt={example.address} loading="lazy" className="w-full aspect-video object-cover" />
                             ) : (
                               <div className="w-full aspect-video bg-black/[0.03] border-b border-black/6 flex items-center justify-center">
                                 <span className="text-[10px] uppercase tracking-[0.3em] text-black/20">No photo yet</span>
