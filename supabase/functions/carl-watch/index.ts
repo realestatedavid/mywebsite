@@ -70,6 +70,26 @@ function cleanCode(v: unknown): string {
   return s || 'direct';
 }
 
+function extractClientIp(req: Request): string {
+  const cf = req.headers.get('cf-connecting-ip');
+  if (cf && cf.trim()) return cf.trim();
+  const xff = req.headers.get('x-forwarded-for');
+  if (xff && xff.trim()) return xff.split(',')[0].trim();
+  const real = req.headers.get('x-real-ip');
+  if (real && real.trim()) return real.trim();
+  return '';
+}
+
+async function hashIp(ip: string): Promise<string> {
+  if (!ip) return '';
+  const data = new TextEncoder().encode(`${CARL_WATCH_KEY || 'carl12'}:${ip}`);
+  const digest = await crypto.subtle.digest('SHA-256', data);
+  return Array.from(new Uint8Array(digest))
+    .slice(0, 8)
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+}
+
 async function handleTrack(req: Request): Promise<Response> {
   const ua = req.headers.get('user-agent') ?? '';
   if (BOT_RE.test(ua)) {
@@ -105,6 +125,7 @@ async function handleTrack(req: Request): Promise<Response> {
   const deviceKind = cleanStr(body.device_kind, 20);
   const referrerHost = cleanStr(body.referrer_host, 120);
   const sharedParam = Boolean(body.shared_param);
+  const ipHash = await hashIp(extractClientIp(req));
 
   const { error } = await supabase.from('carl_watch_events').insert({
     code,
@@ -115,6 +136,7 @@ async function handleTrack(req: Request): Promise<Response> {
     shared_param: sharedParam,
     device_kind: deviceKind,
     referrer_host: referrerHost,
+    ip_hash: ipHash,
   });
 
   if (error) {
@@ -130,6 +152,7 @@ async function handlePixel(req: Request, url: URL): Promise<Response> {
   const ua = req.headers.get('user-agent') ?? '';
   if (code !== 'direct' && !BOT_RE.test(ua)) {
     const isProxy = MAIL_PROXY_RE.test(ua);
+    const ipHash = await hashIp(extractClientIp(req));
     const { error } = await supabase.from('carl_watch_events').insert({
       code,
       visitor_id: isProxy ? 'mail-proxy' : 'mail-open',
@@ -139,6 +162,7 @@ async function handlePixel(req: Request, url: URL): Promise<Response> {
       shared_param: false,
       device_kind: 'email',
       referrer_host: '',
+      ip_hash: ipHash,
     });
     if (error) console.error('pixel insert error:', error);
   }
@@ -166,6 +190,7 @@ async function handleDashboard(): Promise<Response> {
   type Agg = {
     sessions: Set<string>;
     devices: Set<string>;
+    ips: Set<string>;
     shared_sessions: Set<string>;
     photos: Set<string>;
     floor_plans: Set<string>;
@@ -185,6 +210,7 @@ async function handleDashboard(): Promise<Response> {
       a = {
         sessions: new Set(),
         devices: new Set(),
+        ips: new Set(),
         shared_sessions: new Set(),
         photos: new Set(),
         floor_plans: new Set(),
@@ -209,6 +235,7 @@ async function handleDashboard(): Promise<Response> {
       continue;
     }
     a.devices.add(ev.visitor_id);
+    if (ev.ip_hash) a.ips.add(ev.ip_hash);
     if (ev.device_kind) a.device_kinds.add(ev.device_kind);
     if (!a.first_active_at || ev.created_at < a.first_active_at) a.first_active_at = ev.created_at;
     if (!a.last_active_at || ev.created_at > a.last_active_at) a.last_active_at = ev.created_at;
@@ -240,6 +267,7 @@ async function handleDashboard(): Promise<Response> {
       return {
         visits: 0,
         devices: 0,
+        unique_ips: 0,
         shared_visits: 0,
         share_clicks: 0,
         forwarded: false,
@@ -256,13 +284,14 @@ async function handleDashboard(): Promise<Response> {
     }
     const visits = a.sessions.size;
     const devices = a.devices.size;
+    const unique_ips = a.ips.size;
     const shared_visits = a.shared_sessions.size;
     const unique_photos = a.photos.size;
     const floor_plans = Array.from(a.floor_plans);
     let dwell_sec = 0;
     for (const s of a.session_dwell.values()) dwell_sec += s;
 
-    const forwarded = devices >= 2 || shared_visits > 0;
+    const forwarded = devices >= 2 || unique_ips >= 2 || shared_visits > 0;
     const is_hot =
       forwarded ||
       a.text_taps > 0 ||
@@ -273,6 +302,7 @@ async function handleDashboard(): Promise<Response> {
       a.text_taps * 100 +
       (forwarded ? 60 : 0) +
       Math.max(0, devices - 1) * 25 +
+      Math.max(0, unique_ips - 1) * 15 +
       a.share_clicks * 35 +
       unique_photos * 4 +
       floor_plans.length * 12 +
@@ -282,6 +312,7 @@ async function handleDashboard(): Promise<Response> {
     return {
       visits,
       devices,
+      unique_ips,
       shared_visits,
       share_clicks: a.share_clicks,
       forwarded,

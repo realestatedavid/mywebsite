@@ -519,7 +519,7 @@
           <div class="ch-row">
             <div>
               <div class="ch-name">${esc(c.agent_name)}</div>
-              <div class="ch-meta">${c.visits} visits · ${c.devices} devices · ${c.unique_photos} photos · ${c.text_taps} text taps</div>
+              <div class="ch-meta">${c.visits} visits · ${c.devices} devices · ${c.unique_ips || 0} IPs · ${c.unique_photos} photos · ${c.text_taps} text taps</div>
             </div>
             <button type="button" class="mini-btn" data-copy="${esc(url)}">Copy Link</button>
           </div>
@@ -528,7 +528,7 @@
         <div class="ch-row">
           <div>
             <div class="ch-name">Direct / Untagged</div>
-            <div class="ch-meta">${d.visits} visits · ${d.devices} devices · ${d.unique_photos} photos · ${d.text_taps} text taps</div>
+            <div class="ch-meta">${d.visits} visits · ${d.devices} devices · ${d.unique_ips || 0} IPs · ${d.unique_photos} photos · ${d.text_taps} text taps</div>
           </div>
           <button type="button" class="mini-btn" data-copy="${esc(SITE_BASE)}">Copy Link</button>
         </div>
@@ -560,7 +560,10 @@
 
         const badges = [];
         if (a.forwarded) {
-          badges.push(`<span class="b fire">Forwarded (${a.devices} devices)</span>`);
+          const fwdParts = [];
+          if (a.devices > 0) fwdParts.push(`${a.devices} device${a.devices === 1 ? "" : "s"}`);
+          if (a.unique_ips >= 2) fwdParts.push(`${a.unique_ips} IPs`);
+          badges.push(`<span class="b fire">Forwarded (${fwdParts.join(" · ") || "shared"})</span>`);
         } else if (a.is_hot) {
           badges.push(`<span class="b fire">High Intent</span>`);
         }
@@ -587,14 +590,16 @@
         const dealPrefix = a.side === "Buyer ISO" ? "All Agent Connect ISO: " : (a.side ? a.side + " side: " : "");
         const dealText = cleanSale ? dealPrefix + cleanSale : "";
         const metaParts = [];
+        const isUnconfirmed = a.phone_classification === "Phone type unconfirmed";
         if (a.visits > 0) {
           metaParts.push(`${a.visits} visit${a.visits === 1 ? "" : "s"}`);
+          if (a.unique_ips > 0) metaParts.push(`${a.unique_ips} IP${a.unique_ips === 1 ? "" : "s"}`);
           if (a.dwell_sec > 0) metaParts.push(`${fmtDur(a.dwell_sec)} on page`);
         } else {
           metaParts.push("No clicks yet");
         }
         if (a.phone) {
-          const pTag = isOffice ? "Office line only" : (a.phone_classification === "Phone type unconfirmed" ? "Direct (unconfirmed)" : "Cell");
+          const pTag = isOffice ? "Office line only" : (isUnconfirmed ? "Direct, unconfirmed" : "Cell");
           metaParts.push(`${a.phone} (${pTag})`);
         }
         if (a.email_sent_at) metaParts.push("Emailed");
@@ -612,7 +617,7 @@
             ${badges.length ? `<div class="badges">${badges.join("")}</div>` : ""}
             <div class="meta">${esc(metaParts.join(" · "))}</div>
             <div class="actions">
-              <a class="btn${canText ? "" : " disabled"}" href="${smsHref}">${canText ? "Text Cell" : "Email Only"}</a>
+              <a class="btn${canText ? "" : " disabled"}" href="${smsHref}">${canText ? (isUnconfirmed ? "Text Direct" : "Text Cell") : "Email Only"}</a>
               <a class="btn sec${d10 ? "" : " disabled"}" href="${telHref}">Call</a>
               <select class="status-sel" data-code="${esc(a.code)}" data-prev="${esc(a.status)}" aria-label="Status for ${esc(a.agent_name)}">
                 <option value="new"${a.status === "new" ? " selected" : ""}>New</option>
@@ -641,7 +646,7 @@
       renderChannels();
       renderPills();
       renderList();
-      $("foot").textContent = `Private token-gated view · Real link clicks, multi-device forwards, photo views & optional open pixel`;
+      $("foot").textContent = `Private token-gated view · Real link clicks, device & IP-hash forwards, photo views & optional open pixel`;
     }
 
     $("gate-form").addEventListener("submit", (e) => {
