@@ -27,7 +27,7 @@ create table if not exists public.carl_watch_events (
   code text not null,
   visitor_id text not null,
   session_id text not null,
-  event_type text not null check (event_type in ('page_view', 'photo_open', 'floor_plan', 'share_click', 'text_david', 'dwell')),
+  event_type text not null check (event_type in ('page_view', 'photo_open', 'floor_plan', 'share_click', 'text_david', 'dwell', 'email_open')),
   detail text not null default '',
   shared_param boolean not null default false,
   device_kind text not null default '',

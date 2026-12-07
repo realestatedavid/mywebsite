@@ -339,6 +339,7 @@
 
       <div class="pills" id="pills"></div>
       <input class="search" id="search" type="search" placeholder="Search agent, brokerage, street, or code...">
+      <div class="sub" id="search-note" style="margin: -4px 0 8px 2px;" hidden></div>
       <div class="list" id="list"></div>
       <div class="foot" id="foot"></div>
     </div>
@@ -475,16 +476,16 @@
     function filteredAgents() {
       const q = searchTerm.trim().toLowerCase();
       return state.agents.filter((a) => {
+        if (q) {
+          const hay = (a.agent_name + " " + a.brokerage + " " + a.example_sale + " " + a.wave + " " + a.code + " " + a.email).toLowerCase();
+          return hay.includes(q);
+        }
         if (activeTab === "hot" && !a.is_hot) return false;
         if (activeTab === "forwarded" && !a.forwarded) return false;
         if (activeTab === "clicked" && a.visits <= 0) return false;
         if (activeTab === "unopened" && a.visits > 0) return false;
         if (activeTab === "texted" && a.status !== "texted" && !a.text_sent_at) return false;
         if (activeTab === "replied" && a.status !== "replied" && a.status !== "showing") return false;
-        if (q) {
-          const hay = (a.agent_name + " " + a.brokerage + " " + a.example_sale + " " + a.wave + " " + a.code + " " + a.email).toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
         return true;
       });
     }
@@ -537,6 +538,13 @@
 
     function renderList() {
       const items = filteredAgents();
+      const q = searchTerm.trim();
+      if (q) {
+        $("search-note").textContent = `Searching all ${state.agents.length} agents (${items.length} match${items.length === 1 ? "" : "es"})`;
+        $("search-note").hidden = false;
+      } else {
+        $("search-note").hidden = true;
+      }
       if (!items.length) {
         $("list").innerHTML = `<div class="empty">No agents match this filter yet.</div>`;
         return;
@@ -568,12 +576,16 @@
         if (a.text_taps > 0) {
           badges.push(`<span class="b green">Tapped Text David</span>`);
         }
+        if (a.email_opens > 0 && a.visits === 0) {
+          badges.push(`<span class="b">Email opened (${a.email_opens}x)</span>`);
+        }
         if (a.wave && a.wave.startsWith("Wave 1")) {
           badges.push(`<span class="b wave">Wave 1</span>`);
         }
 
+        const cleanSale = String(a.example_sale || "").replace(/^ISO:\s*/i, "");
         const dealPrefix = a.side === "Buyer ISO" ? "All Agent Connect ISO: " : (a.side ? a.side + " side: " : "");
-        const dealText = dealPrefix + (a.example_sale || "");
+        const dealText = cleanSale ? dealPrefix + cleanSale : "";
         const metaParts = [];
         if (a.visits > 0) {
           metaParts.push(`${a.visits} visit${a.visits === 1 ? "" : "s"}`);
@@ -629,7 +641,7 @@
       renderChannels();
       renderPills();
       renderList();
-      $("foot").textContent = `Private token-gated view · Real link clicks, multi-device forwards & photo views · Zero spam pixel`;
+      $("foot").textContent = `Private token-gated view · Real link clicks, multi-device forwards, photo views & optional open pixel`;
     }
 
     $("gate-form").addEventListener("submit", (e) => {

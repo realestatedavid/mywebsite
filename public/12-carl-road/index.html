@@ -391,7 +391,7 @@
       [1, -1].forEach((d) => { const n = list[(idx + d + list.length) % list.length]; if (n) new Image().src = n.src; });
       if (isPlanViewer) {
         const pk = ["first", "second", "basement", "all"][idx] || "plan";
-        if (!seenPlans.has("lb:" + pk)) { seenPlans.add("lb:" + pk); sendWatch("floor_plan", pk); }
+        if (!seenPlans.has(pk)) { seenPlans.add(pk); sendWatch("floor_plan", pk); }
       } else {
         const key = pad(idx + 1);
         if (!seenPhotos.has(key)) { seenPhotos.add(key); sendWatch("photo_open", key); }

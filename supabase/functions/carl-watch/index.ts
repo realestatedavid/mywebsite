@@ -15,7 +15,14 @@ const ALLOWED_EVENTS = new Set([
   'share_click',
   'text_david',
   'dwell',
+  'email_open',
 ]);
+
+const PIXEL_GIF = new Uint8Array([
+  71, 73, 70, 56, 57, 97, 1, 0, 1, 0, 128, 0, 0, 0, 0, 0, 255, 255, 255, 33, 249, 4, 1, 0, 0, 0, 0, 44, 0, 0, 0, 0, 1, 0, 1, 0, 0, 2, 2, 68, 1, 0, 59,
+]);
+
+const MAIL_PROXY_RE = /GoogleImageProxy|AppleWebKit.*Mail|YahooMailProxy|Outlook/i;
 
 const ALLOWED_STATUSES = new Set(['new', 'texted', 'replied', 'showing', 'done']);
 
@@ -118,6 +125,33 @@ async function handleTrack(req: Request): Promise<Response> {
   return json({ ok: true });
 }
 
+async function handlePixel(req: Request, url: URL): Promise<Response> {
+  const code = cleanCode(url.searchParams.get('p'));
+  const ua = req.headers.get('user-agent') ?? '';
+  if (code !== 'direct' && !BOT_RE.test(ua)) {
+    const isProxy = MAIL_PROXY_RE.test(ua);
+    const { error } = await supabase.from('carl_watch_events').insert({
+      code,
+      visitor_id: isProxy ? 'mail-proxy' : 'mail-open',
+      session_id: 'px_' + crypto.randomUUID().slice(0, 12),
+      event_type: 'email_open',
+      detail: isProxy ? 'proxy' : 'direct',
+      shared_param: false,
+      device_kind: 'email',
+      referrer_host: '',
+    });
+    if (error) console.error('pixel insert error:', error);
+  }
+  return new Response(PIXEL_GIF, {
+    status: 200,
+    headers: {
+      'Content-Type': 'image/gif',
+      'Cache-Control': 'no-store, no-cache, must-revalidate, max-age=0',
+      'Pragma': 'no-cache',
+    },
+  });
+}
+
 async function handleDashboard(): Promise<Response> {
   const [{ data: contacts, error: cErr }, { data: events, error: eErr }] = await Promise.all([
     supabase.from('carl_watch_contacts').select('*').order('created_at', { ascending: true }),
@@ -137,6 +171,7 @@ async function handleDashboard(): Promise<Response> {
     floor_plans: Set<string>;
     share_clicks: number;
     text_taps: number;
+    email_opens: number;
     session_dwell: Map<string, number>;
     last_active_at: string | null;
     first_active_at: string | null;
@@ -155,6 +190,7 @@ async function handleDashboard(): Promise<Response> {
         floor_plans: new Set(),
         share_clicks: 0,
         text_taps: 0,
+        email_opens: 0,
         session_dwell: new Map(),
         last_active_at: null,
         first_active_at: null,
@@ -167,6 +203,11 @@ async function handleDashboard(): Promise<Response> {
 
   for (const ev of events ?? []) {
     const a = ensure(ev.code);
+    if (ev.event_type === 'email_open') {
+      a.email_opens += 1;
+      if (!a.last_active_at || ev.created_at > a.last_active_at) a.last_active_at = ev.created_at;
+      continue;
+    }
     a.devices.add(ev.visitor_id);
     if (ev.device_kind) a.device_kinds.add(ev.device_kind);
     if (!a.first_active_at || ev.created_at < a.first_active_at) a.first_active_at = ev.created_at;
@@ -205,6 +246,7 @@ async function handleDashboard(): Promise<Response> {
         unique_photos: 0,
         floor_plans: [] as string[],
         text_taps: 0,
+        email_opens: 0,
         dwell_sec: 0,
         first_active_at: null as string | null,
         last_active_at: null as string | null,
@@ -246,6 +288,7 @@ async function handleDashboard(): Promise<Response> {
       unique_photos,
       floor_plans,
       text_taps: a.text_taps,
+      email_opens: a.email_opens,
       dwell_sec,
       first_active_at: a.first_active_at,
       last_active_at: a.last_active_at,
@@ -401,6 +444,9 @@ Deno.serve(async (req) => {
 
   if (req.method === 'POST' && !action) {
     return await handleTrack(req);
+  }
+  if (req.method === 'GET' && url.searchParams.has('p')) {
+    return await handlePixel(req, url);
   }
 
   if (!checkAdminKey(req, url)) {
