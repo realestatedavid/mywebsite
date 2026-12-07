@@ -16,6 +16,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="./photos/01.webp" fetchpriority="high">
+  <script>
+    (function () {
+      try {
+        var qs = new URLSearchParams(location.search);
+        if (qs.get("branded") === "1") { sessionStorage.removeItem("carl12_t"); return; }
+        var t = (qs.get("t") || "").trim().toLowerCase();
+        var saved = (sessionStorage.getItem("carl12_t") || "").trim().toLowerCase();
+        var active = t || saved;
+        if ((active && active !== "direct") || qs.get("s") === "1" || qs.get("unbranded") === "1") {
+          document.documentElement.classList.add("unbranded");
+        }
+      } catch {}
+    })();
+  </script>
   <style>
     :root {
       --ink: #141413;
@@ -154,6 +168,14 @@
     .lb-bottom .cap span { color: rgba(255,255,255,.6); font-size: .8rem; }
     .lb-bottom .btn { background: #fff; color: var(--ink); flex: none; }
     .lb-bottom .btn:hover { background: #ececea; }
+
+    /* Automatic unbranded buyer-agent mode (active on all ?t= agent links and ?s=1 shares) */
+    [data-unbranded-only] { display: none; }
+    html.unbranded [data-branded-only] { display: none !important; }
+    html.unbranded [data-unbranded-only] { display: block; }
+    html.unbranded .bar .btn.share-btn { width: auto; padding: 0 18px; background: var(--ink); color: #fff; box-shadow: none; }
+    html.unbranded .bar .btn.share-btn:hover { background: #33332f; }
+    html.unbranded .bar .btn.share-btn #share-label { display: inline; }
   </style>
 </head>
 <body>
@@ -181,7 +203,8 @@
           <div><dt>Sq ft</dt><dd>2,488</dd></div>
         </dl>
         <p class="goal">Coming to market next month.</p>
-        <p class="agent-note">Final finishes underway · Buyer agents welcome (2.5% BAC protected).</p>
+        <p class="agent-note" data-branded-only>Final finishes underway · Buyer agents welcome (2.5% BAC protected).</p>
+        <p class="agent-note" data-unbranded-only>Final finishes underway · Private showings by appointment through your agent.</p>
       </div>
     </section>
 
@@ -228,16 +251,16 @@
     </section>
 
     <footer class="wrap disclosure">
-      <p>David Tran · <a href="tel:+17816001231">(781) 600-1231</a> · <a href="https://www.bostondavid.com/">bostondavid.com</a></p>
+      <p data-branded-only>David Tran · <a href="tel:+17816001231">(781) 600-1231</a> · <a href="https://www.bostondavid.com/">bostondavid.com</a></p>
       <p>Photos are digital renderings of the planned finish, created from photos taken during construction by Astron Media. Fixtures and finishes shown are illustrative and may differ from the completed home. Floor plans and room layouts are approximate.</p>
     </footer>
   </main>
 
-  <div class="bar" aria-label="Share or text David">
+  <div class="bar" id="sticky-bar" aria-label="Share or text David">
     <div class="meta"><b>12 Carl Road</b><span>4 bed · 4 bath · 2,488 sq ft</span></div>
     <div class="bar-actions">
       <button class="btn ghost share-btn" type="button" id="share-btn" aria-label="Share 12 Carl Road"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg><span id="share-label">Share</span></button>
-      <a class="btn" href="sms:+17816001231?&amp;body=Hi%20David%2C%20I%27d%20like%20to%20schedule%20a%20showing%20at%2012%20Carl%20Road%20in%20Arlington." data-text-david><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>Text David</a>
+      <a class="btn" href="sms:+17816001231?&amp;body=Hi%20David%2C%20I%27d%20like%20to%20schedule%20a%20showing%20at%2012%20Carl%20Road%20in%20Arlington." data-text-david data-branded-only><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>Text David</a>
     </div>
   </div>
 
@@ -256,7 +279,7 @@
       </div>
       <div class="lb-bottom">
         <div class="cap"><b id="lb-title"></b><span id="lb-note"></span></div>
-        <a class="btn" href="sms:+17816001231?&amp;body=Hi%20David%2C%20I%27d%20like%20to%20schedule%20a%20showing%20at%2012%20Carl%20Road%20in%20Arlington." data-text-david><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>Text David</a>
+        <a class="btn" href="sms:+17816001231?&amp;body=Hi%20David%2C%20I%27d%20like%20to%20schedule%20a%20showing%20at%2012%20Carl%20Road%20in%20Arlington." data-text-david data-branded-only><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>Text David</a>
       </div>
     </div>
   </dialog>
@@ -292,6 +315,13 @@
       else trackCode = sessionStorage.getItem("carl12_t") || "direct";
     } catch { trackCode = trackCode || "direct"; }
     const sharedParam = qs.get("s") === "1";
+    const isUnbranded = document.documentElement.classList.contains("unbranded") || (trackCode && trackCode !== "direct") || sharedParam || qs.get("unbranded") === "1";
+    if (isUnbranded) {
+      document.documentElement.classList.add("unbranded");
+      document.querySelectorAll("[data-branded-only]").forEach((el) => el.remove());
+      const barEl = document.getElementById("sticky-bar");
+      if (barEl) barEl.setAttribute("aria-label", "Share 12 Carl Road");
+    }
     let visitorId = "";
     try {
       visitorId = localStorage.getItem("carl12_vid") || "";
