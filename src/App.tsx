@@ -339,6 +339,8 @@ const CALENDLY_URL = 'https://calendly.com/rentallaunch/30min';
 // Opens Messages (iMessage or SMS) to David's cell with a starter text. `?&body=` works on iPhone and Android.
 const TEXT_ME_BODY = "Hi David, I found your website and would love to set up a free consultation.";
 const TEXT_ME_URL = `sms:+17816001231?&body=${encodeURIComponent(TEXT_ME_BODY)}`;
+const LAUNCH_TEXT_BODY = "Hi David, I found LAUNCH on your website and would love to talk about managing my property.";
+const LAUNCH_TEXT_URL = `sms:+17816001231?&body=${encodeURIComponent(LAUNCH_TEXT_BODY)}`;
 
 export default function App() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -1196,14 +1198,7 @@ export default function App() {
                 transition={{ delay: 0.1 }}
                 className="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight leading-[0.95]"
               >
-                Get your time back.
-                {/* Logo letters sit at the heading's cap height (letters are ~49% of the logo's height). */}
-                <img
-                  src="/images/launch-logo-black.png"
-                  alt="LAUNCH"
-                  className="block mx-auto h-[1.4em] w-auto mt-[0.12em] mb-[0.02em]"
-                />
-                <span className="italic font-serif whitespace-nowrap">handles the rest.</span>
+                Get your <span className="italic font-serif">time</span> back.
               </motion.h2>
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
@@ -1218,12 +1213,10 @@ export default function App() {
                   alt="LAUNCH"
                   className="inline-block h-[0.72em] w-auto align-baseline opacity-50"
                 />{' '}
-                as a vertical for our clients. Our construction crew and management team are both in-house. We handle everything from renovation through stabilization so our clients can focus on what matters: scaling their portfolio.
+                as a vertical for our clients. Our construction crew and management team are both in-house. We handle everything from renovation through stabilization so our clients can focus on what matters: getting their time back while scaling their portfolio.
               </motion.p>
               <motion.a
-                href={CALENDLY_URL}
-                target="_blank"
-                rel="noreferrer"
+                href={LAUNCH_TEXT_URL}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -1232,7 +1225,8 @@ export default function App() {
                 whileTap={{ scale: 0.98 }}
                 className="inline-flex items-center gap-3 px-6 py-3 bg-black text-white text-[10px] font-light tracking-[0.25em] uppercase hover:bg-black/80 transition-colors mx-auto"
               >
-                Book a Meeting
+                <MessageCircle className="w-3.5 h-3.5" />
+                Text Me
                 <ArrowRight className="w-3.5 h-3.5" />
               </motion.a>
             </div>
