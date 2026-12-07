@@ -329,7 +329,7 @@
       <div class="channels-box">
         <div class="channels-head" id="channels-toggle">
           <div>
-            <b>Shares &amp; Facebook Groups</b>
+            <b>Social, Shares &amp; Groups</b>
             <div class="channels-summary" id="channels-summary">Loading channel stats...</div>
           </div>
           <span class="mini-btn" id="channels-toggle-lbl">Show</span>
@@ -509,17 +509,18 @@
     function renderChannels() {
       const k = state.kpis;
       $("channels-summary").textContent =
-        `${k.forwarded_agents} forwarded · ${k.total_share_clicks} share taps · ${k.channel_visits} FB group visits · ${k.direct_visits} direct`;
+        `${k.forwarded_agents} forwarded · ${k.total_share_clicks} share taps · ${k.channel_visits} channel visits · ${k.direct_visits} direct`;
 
-      const rows = [...state.channels];
+      const rows = [...state.channels].sort((a, b) => (b.visits - a.visits) || (a.code === "social" ? -1 : b.code === "social" ? 1 : 0));
       const d = state.direct;
       const html = rows.map((c) => {
         const url = `${SITE_BASE}?t=${encodeURIComponent(c.code)}`;
+        const ago = c.last_active_at ? ` · ${fmtAgo(c.last_active_at)}` : "";
         return `
           <div class="ch-row">
             <div>
               <div class="ch-name">${esc(c.agent_name)}</div>
-              <div class="ch-meta">${c.visits} visits · ${c.devices} devices · ${c.unique_ips || 0} IPs · ${c.unique_photos} photos · ${c.text_taps} text taps</div>
+              <div class="ch-meta">${c.visits} visits · ${c.devices} devices · ${c.unique_ips || 0} IPs · ${c.unique_photos} photos · ${c.text_taps} text taps${ago}</div>
             </div>
             <button type="button" class="mini-btn" data-copy="${esc(url)}">Copy Link</button>
           </div>

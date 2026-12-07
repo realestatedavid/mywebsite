@@ -19,12 +19,13 @@
   <script>
     (function () {
       try {
+        var BRANDED = { direct: 1, social: 1 };
         var qs = new URLSearchParams(location.search);
         if (qs.get("branded") === "1") { sessionStorage.removeItem("carl12_t"); return; }
         var t = (qs.get("t") || "").trim().toLowerCase();
         var saved = (sessionStorage.getItem("carl12_t") || "").trim().toLowerCase();
         var active = t || saved;
-        if ((active && active !== "direct") || qs.get("s") === "1" || qs.get("unbranded") === "1") {
+        if ((active && !BRANDED[active]) || qs.get("s") === "1" || qs.get("unbranded") === "1") {
           document.documentElement.classList.add("unbranded");
         }
       } catch {}
@@ -309,6 +310,7 @@
     const WATCH_URL = "https://gwxmmlxjmpyvtvrsywuj.supabase.co/functions/v1/carl-watch";
     const qs = new URLSearchParams(location.search);
     const randId = () => (crypto && crypto.randomUUID ? crypto.randomUUID().slice(0, 16) : Math.random().toString(36).slice(2) + Date.now().toString(36));
+    const BRANDED_CODES = new Set(["direct", "social"]);
     const forceBranded = qs.get("branded") === "1";
     let trackCode = forceBranded ? "direct" : (qs.get("t") || "").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 32);
     try {
@@ -317,7 +319,7 @@
       else trackCode = sessionStorage.getItem("carl12_t") || "direct";
     } catch { trackCode = trackCode || "direct"; }
     const sharedParam = qs.get("s") === "1";
-    const isUnbranded = !forceBranded && (document.documentElement.classList.contains("unbranded") || (trackCode && trackCode !== "direct") || sharedParam || qs.get("unbranded") === "1");
+    const isUnbranded = !forceBranded && (document.documentElement.classList.contains("unbranded") || (trackCode && !BRANDED_CODES.has(trackCode)) || sharedParam || qs.get("unbranded") === "1");
     if (isUnbranded) {
       document.documentElement.classList.add("unbranded");
       document.querySelectorAll("[data-branded-only]").forEach((el) => el.remove());

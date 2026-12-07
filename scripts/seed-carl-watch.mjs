@@ -29,6 +29,23 @@ const drafts = JSON.parse(readFileSync(filePath, "utf-8"));
 
 const channels = [
   {
+    code: "social",
+    kind: "channel",
+    wave: "Wave 3 - Social",
+    source: "Social Story",
+    agent_name: "Social Media / Story",
+    first_name: "",
+    brokerage: "Instagram / Facebook Story (branded Text David)",
+    side: "Channel",
+    example_sale: "",
+    email: "",
+    phone: "",
+    phone_classification: "",
+    text_draft: "",
+    status: "new",
+    notes: "Branded link with Text David for social media stories",
+  },
+  {
     code: "fb_aac",
     kind: "channel",
     wave: "Wave 3 - Facebook",
