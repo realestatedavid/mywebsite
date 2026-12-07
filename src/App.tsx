@@ -8,7 +8,7 @@ import * as d3 from 'd3';
 import * as topojson from 'topojson-client';
 import gsap from 'gsap';
 import { motion, AnimatePresence, useScroll, useTransform } from 'motion/react';
-import { ArrowRight, CheckCircle2, Key, TrendingUp, Shield, Zap, Star, X, Mail, AlertCircle } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Key, TrendingUp, Shield, Zap, Star, X, Mail, AlertCircle, MessageCircle } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 
 interface LeadData {
@@ -336,6 +336,9 @@ const renderText = (text: string) =>
   );
 
 const CALENDLY_URL = 'https://calendly.com/rentallaunch/30min';
+// Opens Messages (iMessage or SMS) to David's cell with a starter text. `?&body=` works on iPhone and Android.
+const LAUNCH_TEXT_BODY = "Hi David, I found LAUNCH on your website. I have a property and would love to talk about management.";
+const LAUNCH_TEXT_URL = `sms:+17816001231?&body=${encodeURIComponent(LAUNCH_TEXT_BODY)}`;
 
 export default function App() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -1190,7 +1193,15 @@ export default function App() {
                 transition={{ delay: 0.1 }}
                 className="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight leading-[0.95]"
               >
-                You focus on scaling. <span className="italic font-serif">LAUNCH handles the rest.</span>
+                You focus on scaling.{' '}
+                <span className="italic font-serif">
+                  <img
+                    src="/images/launch-logo-black.png"
+                    alt="LAUNCH"
+                    className="block mx-auto my-[0.2em] h-[0.8em] w-auto sm:inline-block sm:my-0 sm:h-[0.7em] sm:align-baseline sm:mr-[0.22em]"
+                  />
+                  <span className="whitespace-nowrap">handles the rest.</span>
+                </span>
               </motion.h2>
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
@@ -1202,9 +1213,7 @@ export default function App() {
                 I founded LAUNCH as a vertical for our clients. Our construction crew and management team are both in-house. We handle everything from renovation through stabilization so our clients can focus on what matters: scaling their portfolio.
               </motion.p>
               <motion.a
-                href={CALENDLY_URL}
-                target="_blank"
-                rel="noreferrer"
+                href={LAUNCH_TEXT_URL}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -1213,7 +1222,8 @@ export default function App() {
                 whileTap={{ scale: 0.98 }}
                 className="inline-flex items-center gap-3 px-6 py-3 bg-black text-white text-[10px] font-light tracking-[0.25em] uppercase hover:bg-black/80 transition-colors mx-auto"
               >
-                Book a Meeting
+                <MessageCircle className="w-3.5 h-3.5" />
+                Text Me
                 <ArrowRight className="w-3.5 h-3.5" />
               </motion.a>
             </div>
