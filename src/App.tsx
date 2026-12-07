@@ -337,8 +337,8 @@ const renderText = (text: string) =>
 
 const CALENDLY_URL = 'https://calendly.com/rentallaunch/30min';
 // Opens Messages (iMessage or SMS) to David's cell with a starter text. `?&body=` works on iPhone and Android.
-const LAUNCH_TEXT_BODY = "Hi David, I found LAUNCH on your website. I have a property and would love to talk about management.";
-const LAUNCH_TEXT_URL = `sms:+17816001231?&body=${encodeURIComponent(LAUNCH_TEXT_BODY)}`;
+const TEXT_ME_BODY = "Hi David, I found your website and would love to set up a free consultation.";
+const TEXT_ME_URL = `sms:+17816001231?&body=${encodeURIComponent(TEXT_ME_BODY)}`;
 
 export default function App() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -646,19 +646,22 @@ export default function App() {
                   transition={{ delay: 2.2, duration: 0.6, ease: "easeOut" }}
                   className="flex flex-col items-center mb-18 md:mb-24"
                 >
-                  <motion.button
-                    onClick={() => setPhase('form')}
+                  <motion.a
+                    href={TEXT_ME_URL}
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                     className="relative group px-6 py-3 bg-black text-white rounded-none text-[10px] font-light tracking-[0.25em] uppercase transition-all shadow-2xl shadow-black/40 overflow-hidden border border-white/10"
                   >
-                    <span className="relative z-10 group-hover:text-black transition-colors duration-300">Book a Free Consultation</span>
+                    <span className="relative z-10 inline-flex items-center gap-2.5 group-hover:text-black transition-colors duration-300">
+                      <MessageCircle className="w-3.5 h-3.5" />
+                      Text Me
+                    </span>
 
                     {/* Modern Hover Background Inversion */}
                     <motion.div
                       className="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out"
                     />
-                  </motion.button>
+                  </motion.a>
                 </motion.div>
                 </div>
               </div>
@@ -1193,15 +1196,14 @@ export default function App() {
                 transition={{ delay: 0.1 }}
                 className="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight leading-[0.95]"
               >
-                You focus on scaling.{' '}
-                <span className="italic font-serif">
-                  <img
-                    src="/images/launch-logo-black.png"
-                    alt="LAUNCH"
-                    className="block mx-auto my-[0.2em] h-[0.8em] w-auto sm:inline-block sm:my-0 sm:h-[0.7em] sm:align-baseline sm:mr-[0.22em]"
-                  />
-                  <span className="whitespace-nowrap">handles the rest.</span>
-                </span>
+                Get your time back.
+                {/* Logo letters sit at the heading's cap height (letters are ~49% of the logo's height). */}
+                <img
+                  src="/images/launch-logo-black.png"
+                  alt="LAUNCH"
+                  className="block mx-auto h-[1.4em] w-auto mt-[0.12em] mb-[0.02em]"
+                />
+                <span className="italic font-serif whitespace-nowrap">handles the rest.</span>
               </motion.h2>
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
@@ -1210,10 +1212,18 @@ export default function App() {
                 transition={{ delay: 0.15 }}
                 className="text-black/50 font-light leading-relaxed md:text-lg"
               >
-                I founded LAUNCH as a vertical for our clients. Our construction crew and management team are both in-house. We handle everything from renovation through stabilization so our clients can focus on what matters: scaling their portfolio.
+                I founded{' '}
+                <img
+                  src="/images/launch-wordmark-black.png"
+                  alt="LAUNCH"
+                  className="inline-block h-[0.72em] w-auto align-baseline opacity-50"
+                />{' '}
+                as a vertical for our clients. Our construction crew and management team are both in-house. We handle everything from renovation through stabilization so our clients can focus on what matters: scaling their portfolio.
               </motion.p>
               <motion.a
-                href={LAUNCH_TEXT_URL}
+                href={CALENDLY_URL}
+                target="_blank"
+                rel="noreferrer"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -1222,8 +1232,7 @@ export default function App() {
                 whileTap={{ scale: 0.98 }}
                 className="inline-flex items-center gap-3 px-6 py-3 bg-black text-white text-[10px] font-light tracking-[0.25em] uppercase hover:bg-black/80 transition-colors mx-auto"
               >
-                <MessageCircle className="w-3.5 h-3.5" />
-                Text Me
+                Book a Meeting
                 <ArrowRight className="w-3.5 h-3.5" />
               </motion.a>
             </div>
