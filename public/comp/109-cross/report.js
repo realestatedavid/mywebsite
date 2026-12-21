@@ -5,34 +5,34 @@ export const report = {
   town: "Belmont",
   saleYear: 2026,
   date: "Dec 21, 2026",
-  scope: "Belmont single-family homes · $1.2M to $1.5M",
+  appointment: "2026-12-21",
+  strategies: [
+    [
+      "Prioritize early interest",
+      "73501416",
+      "A competitive opening price may attract buyers early. At 112 Cross, the sellers listed at $1,399,000 and recorded seven days on the market. The sale closed at $1,452,000. A similar outcome depends on condition and competition.",
+    ],
+    [
+      "Price near comparable sales",
+      "73519145",
+      "I would use the most similar homes to support the asking price from the outset. At 215 Cross, the final asking price was within $5,000 of the sale price after a $100,000 reduction.",
+    ],
+    [
+      "Test a higher asking price",
+      "73582261",
+      "A premium requires a clear advantage in condition, layout or amenities. At 247 Channing, a larger home sold $110,000 below asking after 48 days. With this approach, I would review showing activity and buyer feedback after the first two weekends.",
+    ],
+  ],
+  headline: "Comparable sales on Cross Street",
+  highlights: ["73501416", "73519145"],
+  areaMin: 1500,
+  areaMax: 2300,
+  low: 1200000,
+  high: 1500000,
+  originalPrices: { 73519145: 1395000, 73575592: 1395000 },
   agent: "David Tran",
   phone: "+17816001231",
-  active: 0,
   size: 1896,
-  // Closing price defines the cohort. The map is a separate selection by proximity.
-  sales: [
-    ["3 Preble Gardens Rd", 1245000, 8],
-    ["87 Taylor Rd", 1255000, 17],
-    ["53 Statler Rd", 1265000, 27],
-    ["115 Brookside Ave", 1280000, 22],
-    ["31 Wiley Rd", 1380000, 23],
-    ["33 Underwood St", 1400000, 15],
-    ["247 Channing Rd", 1410000, 48],
-  ],
-  inventory: [
-    ["291 Brighton St", 995000, 169],
-    ["390 Marsh St", 1728000, 175],
-    ["152 Brighton St", 1795000, 13],
-    ["181 Rutledge Rd", 2099000, 187],
-    ["92 Shaw Rd", 2199000, 230],
-    ["26 Prentiss Ln", 2350000, 103],
-    ["67 Crestview Rd", 2495000, 95],
-    ["19 Linden Ave", 3099500, 96],
-    ["75 Woodfall Rd", 3990000, 158],
-  ],
-  market:
-    "Across all price ranges, the 6 Belmont sales in the last 30 days averaged 34 days on market. The 25 sales in the last 60 days averaged 36 days. Eight of the nine active homes had been listed for more than 90 days.",
   mapPeriod: "June to December 2026",
   // Positions in pixels from the center of the street image, before display scaling.
   home: [-91, -29],
@@ -49,7 +49,8 @@ export const report = {
       beds: 3,
       baths: "2½",
       area: 1812,
-      note: "Claflin is just 84 sq ft smaller than your home. Its primary suite includes a second full bath. I’d compare that layout with yours before using its $1.5 million sale as our benchmark.",
+      features: { garage: "Two or more" },
+      note: "At 1,812 sq ft above grade, 142 Claflin is close in size to your home. Its primary suite and second full bath are important differences when assessing the $1.5 million sale price.",
     },
     {
       id: "73582261",
@@ -64,7 +65,8 @@ export const report = {
       beds: 4,
       baths: "1½",
       area: 2129,
-      note: "Channing offered four bedrooms and 233 more sq ft above grade. It took 48 days to sell and closed $110,000 below asking. I’d be careful about starting above what buyers paid for this larger home.",
+      features: { basement: "Finished" },
+      note: "This four-bedroom home has 233 more sq ft above grade than yours. It sold for $110,000 below the final asking price after 48 days on the market. I would account for that result when considering a higher list price.",
     },
     {
       id: "73593330",
@@ -78,7 +80,8 @@ export const report = {
       beds: 3,
       baths: "2",
       area: 1687,
-      note: "Statler has two full baths and finished space downstairs. Comparing above-grade space alone, your home has 209 more sq ft. I’d look at how much of that difference buyers can use in the main rooms.",
+      features: { basement: "Finished" },
+      note: "Statler has two full baths and a finished basement. Your home has 209 more sq ft above grade. I compare the main living areas separately from finished space below grade.",
     },
     {
       id: "73519145",
@@ -88,11 +91,13 @@ export const report = {
       month: "Jul",
       ask: 1295000,
       sold: 1300000,
-      days: 35,
+      days: 55,
       beds: 3,
       baths: "1½",
       area: 1734,
-      note: "This is a good starting point on your own street. The asking price came down from $1,395,000 to $1,295,000 before the sale at $1.3 million. Your home has 162 more sq ft, so I’d compare the kitchens, baths and layout next.",
+      sameStreet: true,
+      features: {},
+      note: "The original asking price was $1,395,000. After a reduction to $1,295,000, the home sold for $1,300,000. At 1,734 sq ft, it is the closer of the two Cross Street sales in size.",
     },
     {
       id: "73501416",
@@ -107,16 +112,18 @@ export const report = {
       beds: 3,
       baths: "1½",
       area: 1536,
-      note: "Across the street, a smaller home with an updated kitchen, 1½ baths and a two-car garage sold $53,000 over asking. It gives us a close comparison for finishes, though buyers were shopping in the spring.",
+      sameStreet: true,
+      features: { kitchen: "Updated", garage: "Two or more" },
+      note: "At 1,536 sq ft, this home is smaller than yours. Its updated kitchen and two-car garage are important differences to consider. It sold for $53,000 above asking after seven days on the market.",
     },
   ],
   notes: {
     overview:
-      "There’s a gap in Belmont’s listings between $995,000 and $1,728,000. That gives your home room to stand out. Even so, 142 Claflin sold for about $95,000 below its asking price.",
+      "Both homes have three bedrooms and 1½ baths. Buyers paid $152,000 more for 112 Cross despite its smaller size. I’ll compare the layout, finishes and condition of each home with yours before recommending a price.",
     strategy:
-      "I’d start with the two sales on Cross Street. Buyers paid $1.30 million at 215 and $1.452 million at 112. During our walkthrough, I’d compare the kitchen, baths, usable space and upcoming repairs with both. That will help us choose a price buyers can justify on their first visit.",
+      "Your home has 1,896 sq ft of living area, more than either sale on Cross Street. I weigh that additional space alongside recent improvements, the layout and any work a buyer may need to budget for.",
     comparison:
-      "Claflin is just 84 sq ft smaller than your home. It sold for about $90,000 more than Channing and spent 21 fewer days on the market. I’d look closely at what its second full bath added for buyers.",
+      "Claflin sold for about $90,000 more than Channing and spent 21 fewer days on the market. Channing has more living space, while Claflin offers a primary suite and a second full bath.",
   },
 };
 export const initialNotes = {

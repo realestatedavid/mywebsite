@@ -1,3 +1,4 @@
+import { review } from "./review.js";
 import { endpoint } from "./visits.js";
 
 const el = (id) => document.getElementById(id);
@@ -88,12 +89,16 @@ export function watch(report, initialNotes) {
     if (!(await refresh())) return;
     document.querySelector("section").hidden = false;
     try {
+      review(report, request);
       const data = await request("notes");
       version = data.version;
       const titles = {
-        overview: "Market overview",
+        overview: "Street comparison",
         strategy: "Pricing strategy",
-        comparison: report.homes.slice(0, 2).map((h) => h.address).join(" and "),
+        comparison: report.homes
+          .slice(0, 2)
+          .map((h) => h.address)
+          .join(" and "),
       };
       for (const h of report.homes) titles[h.id] = h.address;
       for (const id of [
