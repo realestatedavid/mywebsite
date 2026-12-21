@@ -93,7 +93,7 @@ export function watch(report, initialNotes) {
       const titles = {
         overview: "Market overview",
         strategy: "Pricing strategy",
-        comparison: "Claflin and Channing",
+        comparison: report.homes.slice(0, 2).map((h) => h.address).join(" and "),
       };
       for (const h of report.homes) titles[h.id] = h.address;
       for (const id of [

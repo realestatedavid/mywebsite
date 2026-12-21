@@ -2,6 +2,8 @@ export const report = {
   slug: "109-cross",
   address: "109 Cross Street",
   location: "Belmont, MA 02478",
+  town: "Belmont",
+  saleYear: 2026,
   date: "Dec 21, 2026",
   scope: "Belmont single-family homes · $1.2M to $1.5M",
   agent: "David Tran",
@@ -26,7 +28,7 @@ export const report = {
     ["92 Shaw Rd", 2199000, 230],
     ["26 Prentiss Ln", 2350000, 103],
     ["67 Crestview Rd", 2495000, 95],
-    ["19 Linden Ave", 3100000, 96],
+    ["19 Linden Ave", 3099500, 96],
     ["75 Woodfall Rd", 3990000, 158],
   ],
   market:

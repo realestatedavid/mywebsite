@@ -82,13 +82,13 @@ export function present(report, initialNotes) {
    <details><summary>Sales in this price range</summary><div class="market">${marketRows(
      report.sales
    )}</div></details>
-   <details><summary>All active listings in Belmont</summary><p class="desc">${
+   <details><summary>All active listings in ${report.town}</summary><p class="desc">${
      report.market
    }</p><div class="market">${marketRows(report.inventory)}</div></details>
    <p class="src">${report.address} · ${report.size.toLocaleString(
       "en-US"
-    )} sq ft of living area per the Belmont assessor. Condition and room layout to be confirmed during the walkthrough.</p>
-   <p class="src">This report records visits, time viewed, property views and contact taps for David Tran.</p></section>
+    )} sq ft of living area per the ${report.town} assessor. Condition and room layout to be confirmed during the walkthrough.</p>
+   <p class="src">This report records visits, time viewed, property views and contact taps for ${report.agent}.</p></section>
    ${footer("map", "Explore comps")}`;
   }
   function header(view) {
@@ -189,7 +189,7 @@ export function present(report, initialNotes) {
               }>${other.address}</option>`
           )
           .join("")}</select>
-     <b>${money(h.sold)}</b><p>Sold · ${h.month} 2026</p></div>`;
+     <b>${money(h.sold)}</b><p>Sold · ${h.month} ${report.saleYear}</p></div>`;
       })
       .join("");
     const change = (h) =>
@@ -208,7 +208,7 @@ export function present(report, initialNotes) {
    )}
    ${row("Days on market", a.days, b.days)}
    ${row("Sale vs. ask", change(a), change(b))}</div>
-   ${insights}<p class="src">Belmont assessor · MLS PIN #${a.id} and #${
+   ${insights}<p class="src">${report.town} assessor · MLS PIN #${a.id} and #${
       b.id
     }</p>`;
   }
