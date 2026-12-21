@@ -868,3 +868,206 @@ body:has(dialog[open]) {
 .street .credit {
   font-size: 9px;
 }
+
+/* Tablet presentation. Keep the same navigation and selected home on rotation. */
+@media (min-width: 720px) {
+  :root {
+    --pad: clamp(26px, 3.4vw, 48px);
+    --gutter: clamp(20px, 2.5vw, 34px);
+  }
+  main,
+  .bar,
+  .wrap {
+    max-width: 1392px;
+  }
+  main.admin {
+    max-width: 840px;
+  }
+  .bar .contact {
+    font-size: 19px;
+  }
+  .bar .btn,
+  .all-photos {
+    min-height: 48px;
+    font-size: 16px;
+    padding-inline: 22px;
+  }
+  .all-photos {
+    top: var(--pad);
+    right: var(--pad);
+  }
+  .cover {
+    height: 39svh;
+  }
+  .intro .section-head h2 {
+    font-size: 30px;
+  }
+  .intro .section-head span,
+  .facts dt,
+  .top,
+  .desc,
+  .scope,
+  .duo p {
+    font-size: 15px;
+  }
+  .facts dd {
+    font-size: 30px;
+  }
+  .note h3 {
+    font-size: 21px;
+  }
+  .note p,
+  summary {
+    font-size: 17px;
+  }
+  .src {
+    font-size: 13px;
+    margin-top: 10px;
+  }
+  .view-tools {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  .view-tools .section-head {
+    margin: 0;
+  }
+  .seg {
+    width: min(49%, 440px);
+  }
+  .seg button,
+  .street .pin,
+  .admin #refresh {
+    min-height: 44px;
+    font-size: 16px;
+    touch-action: manipulation;
+  }
+  .street .pin {
+    padding-inline: 14px;
+  }
+  .street .house {
+    width: 44px;
+  }
+  .street {
+    margin: 0;
+    aspect-ratio: 1.38;
+    max-height: max(46svh, min(62vw, 860px));
+  }
+  /* Trim equal margins in portrait. All pins stay relative to the whole image. */
+  .basemap {
+    inset: 50% 0 auto;
+    transform: translateY(-50%);
+    aspect-ratio: 600 / 510;
+  }
+  .map-layout article {
+    margin-top: var(--gutter);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gutter);
+  }
+  .analysis .note {
+    margin: 0;
+  }
+  .prop {
+    font-size: clamp(19px, 2.4vw, 24px);
+  }
+  .r {
+    font-size: 16px;
+  }
+  .listing img {
+    width: clamp(112px, 15vw, 172px);
+    aspect-ratio: 1.5;
+  }
+  .listing {
+    gap: 22px;
+  }
+  .listing b,
+  .duo select {
+    font-size: 21px;
+  }
+  .listing strong,
+  .listing small {
+    font-size: 16px;
+  }
+  .duo {
+    gap: var(--gutter);
+  }
+  .duo button {
+    aspect-ratio: 1.5;
+    max-height: 28svh;
+  }
+  .duo b {
+    font-size: 26px;
+  }
+  .duo p {
+    display: inline;
+    margin-left: 10px;
+  }
+  .duo + .table .r {
+    grid-template-columns: 1fr 1fr 1fr;
+    font-size: 17px;
+  }
+  .duo + .table .r span {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: center;
+  }
+  .duo + .table .r b:first-of-type {
+    text-align: left;
+  }
+  .pair-notes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gutter);
+  }
+  .gallery {
+    padding-inline: var(--pad);
+    font-size: 19px;
+  }
+  .gallery button {
+    width: 56px;
+    height: 56px;
+    font-size: 38px;
+  }
+}
+@media (min-width: 940px) and (orientation: landscape) {
+  main:has(.cover) {
+    display: grid;
+    grid-template-columns: 46% 54%;
+  }
+  .cover {
+    position: sticky;
+    top: 0;
+    height: calc(100dvh - 69px - env(safe-area-inset-bottom));
+  }
+  .cover h1 {
+    font-size: clamp(34px, 4.25vw, 60px);
+  }
+  .intro {
+    width: 100%;
+    padding-top: var(--pad);
+  }
+  .map-layout {
+    display: grid;
+    grid-template-columns: 1.28fr 1fr;
+    align-items: start;
+    gap: var(--gutter);
+  }
+  .street {
+    position: sticky;
+    top: 12px;
+    aspect-ratio: 600 / 510;
+  }
+  .map-layout article {
+    margin: 0;
+    display: block;
+    min-width: 0;
+  }
+  .analysis .note {
+    margin-top: 16px;
+  }
+  .analysis .note p {
+    font-size: 16px;
+  }
+}

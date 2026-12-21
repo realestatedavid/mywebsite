@@ -99,7 +99,7 @@ export function present(report, initialNotes) {
       report.address
     }</a>
    <span>${compare ? "03" : "02"} &nbsp;/&nbsp; 03</span></div>
-   <div class="section-head"><h2 class="title">${
+   <div class="view-tools"><div class="section-head"><h2 class="title">${
      compare ? "Side by side" : "Comparable homes"
    }</h2></div>
    <nav class="seg" aria-label="View sales">${["map", "list", "compare"]
@@ -109,11 +109,11 @@ export function present(report, initialNotes) {
            [mapIcon + " Map", "List", "Compare"][i]
          }</button>`
      )
-     .join("")}</nav>`;
+     .join("")}</nav></div>`;
   }
   function listing() {
     const h = homes[selected];
-    return `<div class="photos">${[1, 2, 3]
+    return `<div class="selected-home"><div class="photos">${[1, 2, 3]
       .map(
         (n) =>
           `<button data-home="${selected}" data-photo="${n}" aria-label="Open photo ${n} of ${
@@ -128,17 +128,17 @@ export function present(report, initialNotes) {
       h.sold
     )}</span></div>
    <p class="desc">${facts(h)}</p>
-   <p class="src">MLS PIN #${h.id} · Selected sales, ${report.mapPeriod}</p>
-   ${note(h.id)}
+   <p class="src">MLS PIN #${h.id} · Selected sales, ${report.mapPeriod}</p></div>
+   <div class="analysis">${note(h.id)}
    <div class="table">${row(
      "Final ask",
      money(h.ask),
      h.sold > h.ask ? "Above ask" : "Below ask"
    )}
-   ${row("Sale price", money(h.sold), money(Math.abs(h.sold - h.ask)))}</div>`;
+   ${row("Sale price", money(h.sold), money(Math.abs(h.sold - h.ask)))}</div></div>`;
   }
   function mapView() {
-    return `<div class="street"><div class="basemap">
+    return `<div class="map-layout"><div class="street"><div class="basemap">
    ${homes
      .map(
        (h, i) =>
@@ -155,7 +155,7 @@ export function present(report, initialNotes) {
      report.home
    )}" aria-label="${report.address}">${house}</a></div>
    <span class="credit">Esri · Map locations approximate</span></div>
-   <article aria-live="polite">${listing()}</article>`;
+   <article aria-live="polite">${listing()}</article></div>`;
   }
   function listView() {
     return `<p class="scope">Selected sales · ${report.mapPeriod}</p>${homes
@@ -197,7 +197,7 @@ export function present(report, initialNotes) {
     const insights =
       pair.includes(0) && pair.includes(1)
         ? note("comparison")
-        : note(a.id, a.address) + note(b.id, b.address);
+        : `<div class="pair-notes">${note(a.id, a.address)}${note(b.id, b.address)}</div>`;
     return `<div class="duo">${cards}</div><div class="table">
    ${row("Final ask", money(a.ask), money(b.ask))}
    ${row("Beds / baths", a.beds + " / " + a.baths, b.beds + " / " + b.baths)}
@@ -260,7 +260,7 @@ export function present(report, initialNotes) {
     render(false);
   });
   const dialog = document.querySelector("dialog");
-  let galleryHome, number, startX;
+  let galleryHome, number, swipeStart;
   function showPhoto(n) {
     number = ((n - 1 + galleryHome.photos) % galleryHome.photos) + 1;
     const slide = dialog.querySelector("img");
@@ -283,13 +283,25 @@ export function present(report, initialNotes) {
     if (e.key === "ArrowLeft") showPhoto(number - 1);
     if (e.key === "ArrowRight") showPhoto(number + 1);
   };
+  // Leave zoom and vertical gestures to Safari.
   dialog.ontouchstart = (e) => {
-    startX = e.touches.length === 1 ? e.touches[0].clientX : null;
+    swipeStart = null;
+    if (e.touches.length === 1 && e.target.id === "slide") {
+      const { clientX, clientY } = e.touches[0];
+      swipeStart = { clientX, clientY };
+    }
+  };
+  dialog.ontouchcancel = () => {
+    swipeStart = null;
   };
   dialog.ontouchend = (e) => {
-    if (startX === null || e.touches.length) return;
-    const dx = e.changedTouches[0].clientX - startX;
-    if (Math.abs(dx) > 45) showPhoto(number + (dx < 0 ? 1 : -1));
+    const start = swipeStart;
+    swipeStart = null;
+    if (!start || e.touches.length || window.visualViewport?.scale > 1) return;
+    const dx = e.changedTouches[0].clientX - start.clientX;
+    const dy = e.changedTouches[0].clientY - start.clientY;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy))
+      showPhoto(number + (dx < 0 ? 1 : -1));
   };
   window.addEventListener("hashchange", () => {
     dialog.close();
