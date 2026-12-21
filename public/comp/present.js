@@ -265,7 +265,7 @@ export function present(report, initialNotes) {
     }
   });
   main.addEventListener("change", (e) => {
-    if (!e.target.matches("select")) return;
+    if (!e.target.matches(".duo select[data-column]")) return;
     pair[Number(e.target.dataset.column)] = Number(e.target.value);
     selected = pair[0];
     render(false);

@@ -273,7 +273,11 @@ export function createOverview(report) {
       const buttons = panel.querySelectorAll("[data-days]"),
         select = panel.querySelector("select");
       select.value = scope;
+      const results = panel.querySelector(".results");
+      let expanded = false;
       function show() {
+        const previous = results.querySelector("details");
+        if (previous) expanded = previous.open;
         buttons.forEach((b) =>
           b.setAttribute("aria-pressed", +b.dataset.days === days)
         );
@@ -285,7 +289,7 @@ export function createOverview(report) {
           below = subset.filter((r) => r.sold < r.ask);
         const price = median(subset.map((r) => r.sold));
         const matched = subset.filter((r) => r.address);
-        panel.querySelector(".results").innerHTML = `
+        results.innerHTML = `
  ${stats([
    ["Sold", subset.length],
    ["Avg. days", average(subset) ?? "—"],
@@ -326,6 +330,8 @@ export function createOverview(report) {
        )
      : ""
  }`;
+        const next = results.querySelector("details");
+        if (next) next.open = expanded;
       }
       for (const b of buttons)
         b.onclick = () => {
