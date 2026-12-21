@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <meta name="referrer" content="no-referrer" />
+    <title>109 Cross Street · Private activity</title>
+    <link rel="stylesheet" href="../../report.css" />
+  </head>
+  <body>
+    <main class="wrap admin">
+      <div class="top"><b>David Tran</b>Private</div>
+      <h1>109 Cross Street</h1>
+      <p id="status" role="status">Use the private link to see activity.</p>
+      <section hidden>
+        <div class="actions">
+          <a class="btn" href="../?present=1" target="_blank" rel="noopener"
+            >Present</a
+          ><button id="copy" class="btn ghost">Copy seller link</button
+          ><button id="refresh">Refresh</button>
+        </div>
+        <div id="totals"></div>
+        <details id="editor">
+          <summary>Edit seller notes</summary>
+          <form>
+            <p class="desc">
+              These notes appear on the seller’s page after you save.
+            </p>
+            <div id="fields"></div>
+            <button class="btn">Save to seller page</button>
+            <p role="status" id="result"></p>
+          </form>
+        </details>
+        <h2>Homes explored</h2>
+        <div id="homes"></div>
+        <h2>Recent visits</h2>
+        <div id="recent"></div>
+      </section>
+    </main>
+    <script type="module">
+      import { report, initialNotes } from "../report.js";
+      import { watch } from "../../watch.js";
+      watch(report, initialNotes);
+    </script>
+  </body>
+</html>
