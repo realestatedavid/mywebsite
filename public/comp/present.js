@@ -38,10 +38,24 @@ export function present(report, initialNotes) {
   }
 
   const track = startVisit(report.slug);
-  let pair = [0, 1];
-  let selected = 0;
+  const itinerary = {
+    cover: "Your home",
+    market: "Belmont market",
+    similar: "Similar sales",
+    map: "Explore comps",
+    compare: "Compare homes",
+    strategy: "Pricing strategy",
+    next: "Next steps",
+  };
+  const order = Object.keys(itinerary);
+  const section = () => (page() === "list" ? "map" : page());
+  const adjacent = (delta) =>
+    order[(order.indexOf(section()) + delta + order.length) % order.length];
+
+  let pair = [4, 3];
+  let selected = 4;
   const page = () =>
-    ["map", "list", "compare"].includes(location.hash.slice(1))
+    [...order, "list"].includes(location.hash.slice(1))
       ? location.hash.slice(1)
       : "cover";
   const fillNotes = () =>
@@ -69,8 +83,11 @@ export function present(report, initialNotes) {
   setInterval(() => {
     if (!document.hidden) readNotes();
   }, 60000);
-  function footer(target, label) {
-    return `<footer class="bar"><a class="contact" href="sms:${report.phone}" aria-label="Text ${report.agent}">${message}${report.agent}</a>
+  function footer() {
+    const target = adjacent(1),
+      label = itinerary[target];
+    return `<footer class="bar"><a class="contact" href="sms:${report.phone}" aria-label="Text ${report.agent}">${message}<span>${report.agent}</span></a>
+   <nav class="guide" aria-label="Presentation"><button data-page="${adjacent(-1)}" aria-label="Previous section">${arrow}</button><label><span>Sections</span><svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><select aria-label="Jump to section">${order.map((k) => `<option value="${k}" ${k === section() ? "selected" : ""}>${itinerary[k]}</option>`).join("")}</select></label></nav>
    <a class="btn" href="#${target}">${label}${arrow}</a></footer>`;
   }
   function overview() {
@@ -80,10 +97,10 @@ export function present(report, initialNotes) {
      report.date
    }</span></div>
    <h1>${report.address}</h1><p class="addr">${
-      report.location
-    }</p></div></div><span class="credit">Imagery © Esri, Maxar</span></header>
-   ${overviewPanel.content()}
-   ${footer("map", "Explore comps")}`;
+     report.location
+   }</p></div></div><span class="credit">Imagery © Esri, Maxar</span></header>
+   ${overviewPanel.content(page())}
+   ${footer()}`;
   }
   function header(view) {
     const compare = view === "compare";
@@ -92,7 +109,7 @@ export function present(report, initialNotes) {
     }" aria-label="Back to ${compare ? "map" : "overview"}">${arrow}${
       report.address
     }</a>
-   <span>${compare ? "03" : "02"} &nbsp;/&nbsp; 03</span></div>
+   <span>${itinerary[section()]}</span></div>
    <div class="view-tools"><div class="section-head"><h2 class="title">${
      compare ? "Side by side" : "Comparable homes"
    }</h2></div>
@@ -116,15 +133,15 @@ export function present(report, initialNotes) {
       )
       .join("")}
    <span class="status">Sold · ${h.month}</span><span class="quantity">${
-      h.photos
-    } photos</span></div>
+     h.photos
+   } photos</span></div>
    <div class="prop"><span>${h.address}</span><span>${money(
-      h.sold
-    )}</span></div>
+     h.sold
+   )}</span></div>
    <p class="desc">${facts(h)}</p>
    <p class="src">MLS PIN #${h.id} · Selected sales, ${
-      report.mapPeriod
-    }</p></div>
+     report.mapPeriod
+   }</p></div>
    <div class="analysis">${note(h.id)}
    <div class="table">${row(
      "Final ask",
@@ -173,22 +190,23 @@ export function present(report, initialNotes) {
   }
   function comparison() {
     const [a, b] = pair.map((i) => homes[i]);
+    const cross = a.sameStreet && b.sameStreet;
     const cards = pair
       .map((index, column) => {
         const h = homes[index];
-        return `<div><button data-home="${index}" data-photo="1" aria-label="View ${
+        return `<div><button data-home="${index}" data-photo="${cross ? 3 : 1}" aria-label="View ${
           h.address
-        } photos"><img src="${photo(h)}" alt=""></button>
+        } photos"><img src="${photo(h, cross ? 3 : 1)}" alt=""></button>
      <select aria-label="Choose home ${
        column + 1
      }" data-column="${column}">${homes
-          .map(
-            (other, i) =>
-              `<option value="${i}" ${index === i ? "selected" : ""} ${
-                i === pair[1 - column] ? "disabled" : ""
-              }>${other.address}</option>`
-          )
-          .join("")}</select>
+       .map(
+         (other, i) =>
+           `<option value="${i}" ${index === i ? "selected" : ""} ${
+             i === pair[1 - column] ? "disabled" : ""
+           }>${other.address}</option>`
+       )
+       .join("")}</select>
      <b>${money(h.sold)}</b><p>Sold · ${h.month} ${report.saleYear}</p></div>`;
       })
       .join("");
@@ -202,6 +220,16 @@ export function present(report, initialNotes) {
             b.address
           )}</div>`;
     return `<div class="duo">${cards}</div><div class="table">
+   ${!cross ? `<button class="pair-link" data-pair>Compare the two Cross Street sales <span>→</span></button>` : ""}
+   ${
+     cross
+       ? `<details class="read"><summary>How I interpret the $152,000 difference</summary>
+   <div class="pair-notes">${note(a.id, a.address)}${note(b.id, b.address)}</div>
+   <div class="note comparison-read"><h3>What I’d weigh at 109 Cross</h3><p>Both homes had three bedrooms and 1½ baths. The smaller home sold for more, even with a smaller lot. I’d look at where your extra living space makes the most difference in daily use, then compare the work a buyer might expect after closing.</p></div>
+   </details>`
+       : ""
+   }
+   ${cross ? row("Original ask", money(report.originalPrices[a.id] || a.ask), money(report.originalPrices[b.id] || b.ask)) : ""}
    ${row("Final ask", money(a.ask), money(b.ask))}
    ${row("Beds / baths", a.beds + " / " + a.baths, b.beds + " / " + b.baths)}
    ${row(
@@ -209,27 +237,25 @@ export function present(report, initialNotes) {
      a.area.toLocaleString("en-US") + " sq ft",
      b.area.toLocaleString("en-US") + " sq ft"
    )}
+   ${cross ? row("Lot size", a.lot.toLocaleString("en-US") + " sq ft", b.lot.toLocaleString("en-US") + " sq ft") + row("Garage", a.garage, b.garage) : ""}
    ${row("Days on market", a.days, b.days)}
-   ${row("Sale vs. ask", change(a), change(b))}</div>
-   ${insights}<p class="src">${report.town} assessor · MLS PIN #${a.id} and #${
-      b.id
-    }</p>`;
+   ${row("Sale vs. final", change(a), change(b))}</div>
+   ${cross ? "" : insights}<p class="src">${report.town} assessor · MLS PIN #${a.id} and #${
+     b.id
+   }${cross ? ' · Listing details for <a href="https://www.zillow.com/homedetails/112-Cross-St-Belmont-MA-02478/56411381_zpid/">112 Cross</a> and <a href="https://www.zillow.com/homedetails/215-Cross-St-Belmont-MA-02478/56411268_zpid/">215 Cross</a>' : ""}</p>`;
   }
   function render(reset = true) {
     const view = page();
-    if (view === "cover") {
+    if (["cover", "market", "similar", "strategy", "next"].includes(view)) {
       main.innerHTML = overview();
+      overviewPanel.mount(main, view);
       applyMeeting();
-      overviewPanel.mount(main);
     } else {
       const content = { map: mapView, list: listView, compare: comparison }[
         view
       ]();
       main.innerHTML =
-        `<section class="wrap">${header(view)}${content}</section>` +
-        (view === "compare"
-          ? footer("cover", "Overview")
-          : footer("compare", "Compare homes"));
+        `<section class="wrap">${header(view)}${content}</section>` + footer();
       if (view === "compare")
         track("comparisons", ...pair.map((i) => homes[i].id));
       if (view === "map") track("opens", homes[selected].id);
@@ -244,7 +270,8 @@ export function present(report, initialNotes) {
     if (el.hasAttribute("data-pair")) {
       pair = report.highlights.map((id) => homes.findIndex((h) => h.id === id));
       selected = pair[0];
-      location.hash = "compare";
+      if (page() === "compare") render();
+      else location.hash = "compare";
     }
     if (el.dataset.page) location.hash = el.dataset.page;
     if (el.dataset.photo)
@@ -265,6 +292,10 @@ export function present(report, initialNotes) {
     }
   });
   main.addEventListener("change", (e) => {
+    if (e.target.matches(".guide select")) {
+      location.hash = e.target.value;
+      return;
+    }
     if (!e.target.matches(".duo select[data-column]")) return;
     pair[Number(e.target.dataset.column)] = Number(e.target.value);
     selected = pair[0];
@@ -314,6 +345,20 @@ export function present(report, initialNotes) {
     if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy))
       showPhoto(number + (dx < 0 ? 1 : -1));
   };
+  document.addEventListener("keydown", (e) => {
+    if (
+      dialog.open ||
+      e.altKey ||
+      e.ctrlKey ||
+      e.metaKey ||
+      e.target.closest("select,input,textarea")
+    )
+      return;
+    if (["ArrowRight", "ArrowLeft"].includes(e.key)) {
+      e.preventDefault();
+      location.hash = adjacent(e.key === "ArrowRight" ? 1 : -1);
+    }
+  });
   window.addEventListener("hashchange", () => {
     dialog.close();
     render();

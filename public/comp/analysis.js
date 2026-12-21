@@ -30,7 +30,16 @@ export function validMarket(data) {
   )
     return false;
   return data.rows.every((row) => {
-    if (!Array.isArray(row) || row.length !== 9) return false;
+    if (!Array.isArray(row) || ![9, 12].includes(row.length)) return false;
+    if (
+      row.length === 12 &&
+      (row[1] !== "SLD" ||
+        !row[0] ||
+        typeof row[9] !== "string" ||
+        !/^\d{8}$/.test(row[9]) ||
+        !row.slice(10).every((n) => Number.isSafeInteger(n) && n >= 0))
+    )
+      return false;
     const [address, status, ask, sold, days, period, size, beds, original] =
       row;
     return (
@@ -59,7 +68,20 @@ const norm = (s) =>
     .replace(/ avenue$/, " ave");
 export function marketRows(data) {
   const rows = data.rows.map(
-    ([address, status, ask, sold, days, period, size, beds, original]) => {
+    ([
+      address,
+      status,
+      ask,
+      sold,
+      days,
+      period,
+      size,
+      beds,
+      original,
+      mls,
+      full,
+      half,
+    ]) => {
       const closed = ["WDN", "EXP", "CAN"].includes(status);
       return {
         address,
@@ -71,6 +93,9 @@ export function marketRows(data) {
         size,
         beds,
         original,
+        mls,
+        full,
+        half,
         closed,
         label: states[status],
         active: !closed && !sold && !["CTG", "UAG"].includes(status),

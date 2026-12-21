@@ -10,17 +10,17 @@ export const report = {
     [
       "Prioritize early interest",
       "73501416",
-      "A competitive opening price may attract buyers early. At 112 Cross, the sellers listed at $1,399,000 and recorded seven days on the market. The sale closed at $1,452,000. A similar outcome depends on condition and competition.",
+      "If early activity is your priority, I’d choose a price buyers can support from the first showing. At 112 Cross, the sellers asked $1,399,000 and sold for $1,452,000 after seven days on the market. I wouldn’t count on a bidding war.",
     ],
     [
       "Price near comparable sales",
       "73519145",
-      "I would use the most similar homes to support the asking price from the outset. At 215 Cross, the final asking price was within $5,000 of the sale price after a $100,000 reduction.",
+      "I’d show buyers which nearby sales support our asking price. At 215 Cross, the sellers started at $1,395,000, reduced the price by $100,000 and sold for $1,300,000. I’d use the original asking price to judge how well that strategy worked.",
     ],
     [
       "Test a higher asking price",
       "73582261",
-      "A premium requires a clear advantage in condition, layout or amenities. At 247 Channing, a larger home sold $110,000 below asking after 48 days. With this approach, I would review showing activity and buyer feedback after the first two weekends.",
+      "I’d take this approach only if we can show buyers a clear advantage. At 247 Channing, a larger home sold $110,000 below asking after 48 days. I’d agree with you upfront on what we’ll review after the first two weekends, including second showings, feedback and competing listings.",
     ],
   ],
   headline: "Comparable sales on Cross Street",
@@ -50,7 +50,7 @@ export const report = {
       baths: "2½",
       area: 1812,
       features: { garage: "Two or more" },
-      note: "At 1,812 sq ft above grade, 142 Claflin is close in size to your home. Its primary suite and second full bath are important differences when assessing the $1.5 million sale price.",
+      note: "I use 142 Claflin to compare homes of nearly the same size. Your home has 84 more sq ft above grade. I’d look closely at what the primary suite and second full bath offered buyers before using its $1.5 million sale to price yours.",
     },
     {
       id: "73582261",
@@ -66,7 +66,7 @@ export const report = {
       baths: "1½",
       area: 2129,
       features: { basement: "Finished" },
-      note: "This four-bedroom home has 233 more sq ft above grade than yours. It sold for $110,000 below the final asking price after 48 days on the market. I would account for that result when considering a higher list price.",
+      note: "I use Channing to test a higher asking price. Even with four bedrooms and 233 more sq ft above grade than your home, it took 48 days and sold $110,000 below the final asking price.",
     },
     {
       id: "73593330",
@@ -81,7 +81,7 @@ export const report = {
       baths: "2",
       area: 1687,
       features: { basement: "Finished" },
-      note: "Statler has two full baths and a finished basement. Your home has 209 more sq ft above grade. I compare the main living areas separately from finished space below grade.",
+      note: "I compare Statler’s finished basement separately from its main living space. Your home has 209 more sq ft above grade. Its second full bathroom is another difference I’d weigh on the walkthrough.",
     },
     {
       id: "73519145",
@@ -96,8 +96,10 @@ export const report = {
       baths: "1½",
       area: 1734,
       sameStreet: true,
-      features: {},
-      note: "The original asking price was $1,395,000. After a reduction to $1,295,000, the home sold for $1,300,000. At 1,734 sq ft, it is the closer of the two Cross Street sales in size.",
+      features: { garage: "One car" },
+      lot: 7587,
+      garage: "1 car",
+      note: "I give 215 credit for its larger lot, refinished floors, updated bath and basement playroom. Its one-car garage offers less flexibility. After a $100,000 reduction, it sold $5,000 above the final asking price and $95,000 below the original.",
     },
     {
       id: "73501416",
@@ -113,15 +115,17 @@ export const report = {
       baths: "1½",
       area: 1536,
       sameStreet: true,
+      lot: 7188,
+      garage: "2 cars",
       features: { kitchen: "Updated", garage: "Two or more" },
-      note: "At 1,536 sq ft, this home is smaller than yours. Its updated kitchen and two-car garage are important differences to consider. It sold for $53,000 above asking after seven days on the market.",
+      note: "I give 112 a clear advantage for its two-car garage. I also see more character in the wood trim, ceiling beams and brick fireplace. The renovated kitchen and half bath, 2023 roof and 200-amp service may have reassured buyers about upcoming costs.",
     },
   ],
   notes: {
     overview:
-      "Both homes have three bedrooms and 1½ baths. Buyers paid $152,000 more for 112 Cross despite its smaller size. I’ll compare the layout, finishes and condition of each home with yours before recommending a price.",
+      "Both homes have three bedrooms and 1½ baths. Their original asking prices were $4,000 apart, yet they sold $152,000 apart. I’ll show you which differences I’d weigh when pricing your home.",
     strategy:
-      "Your home has 1,896 sq ft of living area, more than either sale on Cross Street. I weigh that additional space alongside recent improvements, the layout and any work a buyer may need to budget for.",
+      "Your home has 360 more sq ft than 112 and 162 more than 215. I’d look at how that space works for a buyer, what you’ve updated and what a buyer might budget for next. Then I’d weigh those differences against your timing and the proceeds you want to protect.",
     comparison:
       "Claflin sold for about $90,000 more than Channing and spent 21 fewer days on the market. Channing has more living space, while Claflin offers a primary suite and a second full bath.",
   },

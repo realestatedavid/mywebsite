@@ -14,8 +14,8 @@ export function buildSnapshot(raw, report, asOf) {
     const days = name.startsWith("sales")
       ? +name.slice(5)
       : ["size", "inactive"].includes(name)
-      ? 365
-      : 0;
+        ? 365
+        : 0;
     const from = days
       ? new Date(Date.parse(asOf) - days * 86400000).toISOString().slice(0, 10)
       : "";
@@ -66,9 +66,16 @@ export function buildSnapshot(raw, report, asOf) {
         throw Error("Verify listing " + x.mlsNumber);
       const match = sizes.has(x.mlsNumber);
       const period = periods[windows.findIndex((w) => w.has(x.mlsNumber))] || 0;
-      // Outside the size cohort only aggregate statistics are needed for closed sales.
+      if (
+        period &&
+        (!/^\d{8}$/.test(x.mlsNumber) ||
+          ![x.fullBaths, x.halfBaths].every(
+            (n) => Number.isSafeInteger(n) && n >= 0
+          ))
+      )
+        throw Error("Incomplete sale details for " + x.mlsNumber);
       rows.push([
-        period && !match ? "" : addr,
+        addr,
         x.status,
         x.listPrice,
         x.soldPrice || 0,
@@ -77,6 +84,7 @@ export function buildSnapshot(raw, report, asOf) {
         match,
         x.beds || 0,
         report.originalPrices[x.mlsNumber] || 0,
+        ...(period ? [String(x.mlsNumber), x.fullBaths, x.halfBaths] : []),
       ]);
     }
   }

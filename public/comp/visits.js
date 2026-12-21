@@ -21,13 +21,17 @@ export function startVisit(slug) {
   const visit = {
     id: crypto.randomUUID(),
     browser,
+    share: new URLSearchParams(location.search).get("share"),
     sequence: 0,
     texts: 0,
     views: {},
   };
   let since = document.hidden ? null : performance.now();
+  let seen = !document.hidden;
   let visibleTime = 0;
   function send() {
+    if (!document.hidden) seen = true;
+    if (!seen) return;
     const now = performance.now();
     if (since !== null) visibleTime += now - since;
     since = document.hidden ? null : now;

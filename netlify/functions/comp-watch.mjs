@@ -1,4 +1,5 @@
 import { getStore } from "@netlify/blobs";
+import { isIP } from "node:net";
 import { createHash } from "node:crypto";
 import { report, initialNotes } from "../../public/comp/109-cross/report.js";
 
@@ -6,6 +7,7 @@ import { validMarket } from "../../public/comp/analysis.js";
 import { updateMeeting } from "../lib/meeting.mjs";
 const reports = {
   [report.slug]: {
+    sellerShare: "c8a17d6e92",
     digest: "cffd3ec58c3978a68b5fef14b67d3f83b2ece619acd6db2747c0f0a7c652be3e",
     marketDigest:
       "74ccd900414313a7daf24f1f168cf46de59c4a8c92137d52596347bf257a595c",
@@ -32,7 +34,7 @@ async function readVersioned(store, key) {
   return { data, etag: revision };
 }
 
-async function record(store, body, config) {
+async function record(store, body, config, ip) {
   if (
     typeof body.id !== "string" ||
     typeof body.browser !== "string" ||
@@ -63,6 +65,8 @@ async function record(store, body, config) {
     const now = Date.now();
     const visit = {
       browser: body.browser,
+      sellerLink: current?.data.sellerLink ?? body.share === config.sellerShare,
+      ip: current?.data.ip ?? (typeof ip === "string" && isIP(ip) ? ip : null),
       sequence: body.sequence,
       started: current?.data.started ?? now,
       updated: now,
@@ -80,7 +84,7 @@ async function record(store, body, config) {
   return reply({ error: "Retry" }, 409);
 }
 
-export default async function handler(req) {
+export default async function handler(req, context) {
   const url = new URL(req.url);
   const slug = url.searchParams.get("report");
   if (!Object.hasOwn(reports, slug)) return invalid();
@@ -140,6 +144,7 @@ export default async function handler(req) {
       );
     }
     return reply({
+      sellerShare: config.sellerShare,
       visits: visits.filter(Boolean).sort((a, b) => b.updated - a.updated),
     });
   }
@@ -189,7 +194,7 @@ export default async function handler(req) {
       )
     )
       return reply({ ignored: true });
-    return record(store, body, config);
+    return record(store, body, config, context?.ip);
   }
   if (action === "notes") {
     const notes = {};
