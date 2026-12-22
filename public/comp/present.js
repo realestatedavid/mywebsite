@@ -124,7 +124,7 @@ export function present(report, initialNotes) {
   }
   function listing() {
     const h = homes[selected];
-    return `<div class="selected-home"><div class="photos">${[1, 2, 3]
+    return `<div class="selected-home"><div class="photos">${[1, 2, h.featuredPhoto ?? 3]
       .map(
         (n) =>
           `<button data-home="${selected}" data-photo="${n}" aria-label="Open photo ${n} of ${
@@ -194,9 +194,10 @@ export function present(report, initialNotes) {
     const cards = pair
       .map((index, column) => {
         const h = homes[index];
-        return `<div><button data-home="${index}" data-photo="${cross ? 3 : 1}" aria-label="View ${
+        const n = cross ? (h.featuredPhoto ?? 3) : 1;
+        return `<div><button data-home="${index}" data-photo="${n}" aria-label="View ${
           h.address
-        } photos"><img src="${photo(h, cross ? 3 : 1)}" alt=""></button>
+        } photos"><img src="${photo(h, n)}" alt=""></button>
      <select aria-label="Choose home ${
        column + 1
      }" data-column="${column}">${homes

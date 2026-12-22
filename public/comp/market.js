@@ -99,9 +99,9 @@ export function createOverview(report) {
      (h) =>
        `<button data-home="${report.homes.indexOf(
          h
-       )}" data-photo="3" aria-label="View photos of ${
+       )}" data-photo="${h.featuredPhoto ?? 3}" aria-label="View photos of ${
          h.address
-       }"><img src="images/${h.id}-3.webp" alt=""><span>${
+       }"><img src="images/${h.id}-${h.featuredPhoto ?? 3}.webp" alt=""><span>${
          h.address
        }</span><strong>${money(h.sold)}</strong><small>${amount(
          h.area
