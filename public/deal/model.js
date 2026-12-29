@@ -16,29 +16,29 @@ export const fields = {
   value: ["Finished value", "$", 1, 1e7],
   rent: ["Monthly rent", "$", 0, 50000],
   deposit: ["Deposit", "$", 0, 1e6],
-  advance: ["Purchase price the lender funds", "%", 0, 100],
-  rehabFunded: ["Renovation the lender funds", "%", 0, 100],
+  advance: ["Purchase financed", "%", 0, 100],
+  rehabFunded: ["Renovation financed", "%", 0, 100],
   rate: ["Hard money rate", "%", 0, 30],
   points: ["Hard money points", "%", 0, 10],
-  lenderFees: ["Lender processing, valuation, courier", "$", 0, 50000],
+  lenderFees: ["Lender processing, appraisal, courier", "$", 0, 50000],
   legal: ["Attorney, title search, plot plan", "$", 0, 50000],
   recording: ["Recording fees", "$", 0, 50000],
   lenderTitle: ["Lender's title insurance", "$", 0, 50000],
-  builderInsurance: ["Builder's risk insurance, one year", "$", 0, 50000],
-  utilities: ["Utilities while you hold it, monthly", "$", 0, 10000],
-  taxRate: ["Property tax per $1,000 of value", "$", 0, 50],
-  drawFee: ["Lender fee per draw", "$", 0, 5000],
-  renoMonths: ["Months to renovate", "mo", 1, 18],
-  refiMonths: ["Months to rent it and refinance", "mo", 0, 12],
+  builderInsurance: ["Builder's risk insurance (1 year)", "$", 0, 50000],
+  utilities: ["Monthly utilities during project", "$", 0, 10000],
+  taxRate: ["Property tax per $1,000", "$", 0, 50],
+  drawFee: ["Fee per draw", "$", 0, 5000],
+  renoMonths: ["Renovation time", "mo", 1, 18],
+  refiMonths: ["Lease and refinance", "mo", 0, 12],
   refiRate: ["Refinance rate", "%", 0, 20],
-  refiLtv: ["Most the bank lends against value", "%", 1, 90],
-  minDscr: ["Minimum rent coverage (DSCR)", "x", 0.5, 2],
+  refiLtv: ["Maximum loan-to-value (LTV)", "%", 1, 90],
+  minDscr: ["Minimum DSCR", "x", 0.5, 2],
   refiPoints: ["Refinance points", "%", 0, 10],
   refiLender: ["Appraisal, rent report, underwriting", "$", 0, 50000],
-  refiLegal: ["Attorney, title, recording, loan payoff", "$", 0, 50000],
-  insurance: ["Rental insurance, one year", "$", 0, 50000],
-  escrowMonths: ["Months of tax and insurance set aside", "mo", 0, 12],
-  allowance: ["Vacancy and repairs, share of rent", "%", 0, 60],
+  refiLegal: ["Attorney, title, recording, payoff", "$", 0, 50000],
+  insurance: ["Rental insurance (1 year)", "$", 0, 50000],
+  escrowMonths: ["Tax and insurance escrow", "mo", 0, 12],
+  allowance: ["Vacancy and repairs (% of rent)", "%", 0, 60],
 };
 export const whole = ["renoMonths", "refiMonths", "escrowMonths"];
 
@@ -114,6 +114,9 @@ export function compute(input) {
     a.refiLender + a.refiLegal +
     a.escrowMonths * (taxAt(value) + insuranceMonthly);
   const share = a.refiPoints / 100;
+  // Interest on the purchase money and on renovation money already drawn.
+  const purchaseInterest = initial * monthRate * months.length;
+  const drawInterest = interest - purchaseInterest;
 
   // Smallest loan, appraisal and rent that return every dollar.
   let need = null;
@@ -155,7 +158,10 @@ export function compute(input) {
       reserve, cashFlow: a.rent - housing - reserve,
     };
   }
-  return { a, initial, holdback, loan, down, costs, fees, firstInterest, toBuy,
+  // Until there is a value and rent, assume the new loan only replaces the old one.
+  const refiPointsCost = refi ? refi.points : payoff * share;
+  const refiCost = refiPointsCost + a.refiLender + a.refiLegal;
+  return { a, purchaseInterest, drawInterest, refiPointsCost, refiCost, initial, holdback, loan, down, costs, fees, firstInterest, toBuy,
     atClosing, months, interest, invested, peak, payoff, need, refi,
     holdMonths: months.length };
 }
@@ -172,11 +178,11 @@ export function verdict(r) {
   if (!r.refi) return null;
   const { back, left } = r.refi;
   if (back < 0)
-    return { good: false, title: "Refinance falls short", amount: -back,
-      text: "The new loan would not pay off the hard money loan. This is what you would need to bring." };
+    return { good: false, title: "Refinance shortfall", amount: -back,
+      text: "The new loan does not cover the payoff and refinance costs. This amount is due at closing." };
   if (left > 0.5)
-    return { good: false, title: "Cash left in the deal", amount: left,
-      text: `You put in ${money(r.invested)} and get ${money(back)} back.` };
-  return { good: true, title: "You get all your cash back", amount: back,
-    text: `You put in ${money(r.invested)} and get ${money(back)} back.` };
+    return { good: false, title: "Cash remaining in the deal", amount: left,
+      text: `${money(r.invested)} invested. ${money(back)} returned at refinance.` };
+  return { good: true, title: "Full cash recovery", amount: back,
+    text: `${money(r.invested)} invested. ${money(back)} returned at refinance.` };
 }

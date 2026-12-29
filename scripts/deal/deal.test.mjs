@@ -34,6 +34,18 @@ test("cash ledger ties out and refinance uses the smaller limit", () => {
   assert.equal(compute({ ...i, rent: 9000 }).refi.limit, "value");
   assert.equal(compute({ ...i, rent: 100 }).refi.loan, 0);
 });
+test("interest follows the timeline and the draws, and refinance cost is counted once", () => {
+  const i = { reno: 60000, value: 620000, rent: 5000 };
+  const r = compute(i), day = 0.105 / 360 * 365 / 12;
+  // Balances by month: 320k, 340k, 360k, 380k, 380k.
+  near(r.interest, 1780000 * day, 0.01);
+  near(r.purchaseInterest, 1600000 * day, 0.01);
+  near(r.drawInterest, 180000 * day, 0.01);
+  near(compute({ ...i, refiMonths: 3 }).interest - r.interest, 380000 * day, 0.01);
+  near(r.refiCost, r.refi.loan * 0.01 + 5250, 0.01);
+  near(r.refi.back, r.refi.loan - r.payoff - r.refiCost - r.refi.escrow, 0.01);
+  near(compute({ reno: 60000 }).refiCost, 3800 + 5250, 0.01);
+});
 test("the minimum appraisal and rent return exactly every dollar", () => {
   for (const extra of [{}, { minDscr: 1.25 }, { refiRate: 0 }, { value: 900000 }]) {
     const { need } = compute({ reno: 60000, ...extra });
@@ -103,7 +115,7 @@ test("phone walkthrough: enter numbers, see them on the private page", async () 
   assert.match(await page.textContent("#rent-hint"), /Enter 0/);
   await page.fill("#rent", "4,200"); await page.locator("#rent").blur();
   assert.equal(await page.inputValue("#reno"), "60,000");
-  assert.match(await page.textContent("#answer"), /Cash left in the deal/);
+  assert.match(await page.textContent("#answer"), /Cash remaining in the deal/);
   await page.click("summary");
   await page.fill("#refiRate", "6.875"); await page.locator("#refiRate").blur();
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "sideways scroll");

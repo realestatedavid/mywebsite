@@ -45,7 +45,7 @@ function draw(visits) {
     el("latest").innerHTML = `<p class="desc">${when(latest.updated)}</p><dl class="rows">${
       main.map((k) => row(fields[k][0], show(k, latest.inputs[k]))).join("")}${
       changed.map((k) => row(fields[k][0], show(k, latest.inputs[k]))).join("")}</dl>
-      <h3>What the calculator showed</h3><dl class="rows">${row("Cash to buy", money(r.toBuy))}${
+      <h3>What the calculator showed</h3><dl class="rows">${row("Cash to purchase", money(r.toBuy)) + (latest.inputs.reno != null ? row("Interest before refinance", money(r.interest)) + row("Estimated refinance cost", money(r.refiCost)) : "")}${
       v ? row(v.title, money(v.amount)) + row("Limited by", r.refi.limit === "rent" ? "Rent" : "Appraisal") + row("Monthly cash flow", money(r.refi.cashFlow)) : row("Refinance", "Not filled in yet")}</dl>`;
   }
   const people = [...new Set(visits.map((v) => v.browser))].reverse();
