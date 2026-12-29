@@ -5,6 +5,7 @@ import { report, initialNotes } from "../../public/comp/109-cross/report.js";
 
 import { validMarket } from "../../public/comp/analysis.js";
 import { updateMeeting } from "../lib/meeting.mjs";
+import { readVersioned } from "../lib/versioned.mjs";
 const reports = {
   [report.slug]: {
     sellerShare: "c8a17d6e92",
@@ -22,17 +23,6 @@ const reply = (body, status = 200) =>
     headers: { "Cache-Control": "private, no-store" },
   });
 const invalid = () => reply({ error: "Invalid request" }, 400);
-
-// Some storage adapters expose the revision only in the listing.
-async function readVersioned(store, key) {
-  const doc = await store.getWithMetadata(key, { type: "json" });
-  if (!doc || doc.etag) return doc;
-  const { blobs } = await store.list();
-  const revision = blobs.find((b) => b.key === key)?.etag;
-  if (!revision) throw Error("Revision unavailable");
-  const data = await store.get(key, { type: "json" });
-  return { data, etag: revision };
-}
 
 async function record(store, body, config, ip) {
   if (

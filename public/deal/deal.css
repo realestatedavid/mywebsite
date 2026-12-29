@@ -1,0 +1,59 @@
+body{padding-bottom:env(safe-area-inset-bottom)}
+.wrap{max-width:680px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px}
+.logo{font:600 19px var(--display);letter-spacing:-.04em}
+h1{font:600 clamp(2.3rem,10vw,3.4rem)/1 var(--display);letter-spacing:-.055em;margin:20px 0 12px}
+h2{font:600 1.7rem/1.1 var(--display);letter-spacing:-.045em;margin:48px 0 6px}
+h3{font:600 1.1rem/1.2 var(--display);letter-spacing:-.03em;margin:22px 0 4px}
+.eyebrow{color:#125846;font-weight:600;font-size:14px;margin-top:14px}
+.desc,.hint{color:var(--muted);font-size:15px}
+.hint{font-size:13px;margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;margin-top:22px}
+label{display:block;font-weight:600;font-size:14px}
+.field{display:flex;align-items:center;margin-top:6px;border:1px solid #b9b8b1;border-radius:12px;padding:0 12px;background:#fff}
+.field:focus-within{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.field input{width:100%;min-width:0;border:0;outline:0;background:none;font:600 20px var(--display);color:var(--ink);height:50px;padding:0 0 0 3px}
+.field span{color:var(--muted);font-weight:500}
+.bad .field{border-color:#b3261e}
+.error{color:#b3261e;font-size:13px;font-weight:500}
+.seen{margin-top:16px;padding:12px 14px;background:var(--soft);border-radius:12px;font-size:14px}
+.answer{background:var(--ink);color:#fff;border-radius:18px;padding:22px 20px;margin-top:22px}
+.answer.good{background:#125846}
+.answer p{color:#e7e6e0;font-size:15px}
+.answer .big{font:600 clamp(2.6rem,13vw,3.6rem)/1.05 var(--display);letter-spacing:-.05em;color:#fff;margin:4px 0 6px}
+.answer dl{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;padding-top:16px;border-top:1px solid #ffffff40}
+.answer dt{font-size:13px;color:#e7e6e0}.answer dd{font:600 1.3rem var(--display)}
+.rows{margin-top:12px}
+.rows>div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rows dd{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rows .sum{border-bottom:2px solid var(--ink);font-weight:600}
+.stage{border-left:2px solid #125846;padding:0 0 18px 16px;font-size:14px;color:var(--muted)}
+.stage b{display:flex;justify-content:space-between;gap:12px;color:var(--ink);font-size:15px}
+.timeline{margin-top:18px}
+.need{background:var(--soft);border-radius:14px;padding:16px;margin-top:18px}
+.need h3{margin-top:0}
+.warn{border-left:3px solid #b3261e;padding-left:12px;margin-top:16px;font-size:15px}
+details.more{margin-top:34px;border-block:1px solid var(--line)}
+summary{cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:space-between;font-weight:600}
+summary:after{content:"+";font-size:24px;font-weight:400}details[open]>summary:after{content:"\2013"}
+summary::-webkit-details-marker{display:none}
+details .grid{align-items:end;margin-top:8px}
+details button{margin:18px 0}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+th,td{text-align:right;padding:11px 0 11px 10px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+thead th{font-size:13px;color:var(--muted)}tbody th{font-weight:400}td{font-weight:600}
+th small,td small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+footer{margin:44px 0 36px;padding-top:20px;border-top:1px solid var(--line)}
+footer .btn{width:100%;margin-bottom:18px}
+[hidden]{display:none!important}
+.admin .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.visit{border-bottom:1px solid var(--line);padding:14px 0}
+.log{margin:8px 0 0;font-size:14px}.log li{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+.log time{color:var(--muted)}
+body{background:#fff}main{min-height:0}
+header{position:static;background:#fff;padding:0;border-bottom:1px solid var(--line)}
+header .btn{min-height:44px}
+.eyebrow{padding-top:14px}
+.admin .facts{display:grid;grid-template-columns:repeat(4,auto);margin-top:12px}
+.admin .facts div{min-width:0}
