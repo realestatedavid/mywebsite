@@ -42,6 +42,7 @@ interface CaseStudy {
   id: string;
   label: string;
   title: string;
+  subtitle?: string;
   summary: string;
   audience: string;
   location: string;
@@ -58,6 +59,7 @@ interface CaseStudy {
   challenge: string;
   solution: string;
   results: string[];
+  cta?: { label: string; body: string };
   examples?: Array<{
     address: string;
     location: string;
@@ -128,6 +130,34 @@ const TESTIMONIALS: Testimonial[] = [
 
 
 const CASE_STUDIES: CaseStudy[] = [
+  {
+    id: 'boston-two-family',
+    label: 'Boston two-family · First-year plan',
+    title: '$50K in annual cash flow at full occupancy.',
+    subtitle: 'Nearly 100% cash‑on‑cash in year one.',
+    summary: '',
+    audience: 'Two-family buyers',
+    location: 'Boston',
+    image: '/images/two-family-kitchen.jpg',
+    secondaryImage: '/images/two-family-living.jpg',
+    imageLabel: 'Boston two-family',
+    imageHint: 'Kitchen and living room of the two-family.',
+    metrics: [
+      { value: '$1M', label: 'Purchase price' },
+      { value: '$50,940', label: 'Down payment' },
+    ],
+    challenge: 'The buyers wanted a **$1M Boston two-family**. A competing loan quote required about **$94K upfront**.',
+    solution: 'We negotiated **$30K in seller credits**, secured financing that cut upfront costs and put a **strategic rental plan** in place.',
+    results: [
+      '**$52,585 total cash invested** at purchase, about $41K less than the competing quote.',
+      'The first-year plan assumes **$12,750 in monthly rent** for 12 months. After the mortgage, taxes, insurance and utilities, that leaves **$52,402 a year**.',
+      '**$52,402 ÷ $52,585 = 99.7%** before vacancy, repairs, furnishings and management.',
+    ],
+    cta: {
+      label: 'Ask how we did it',
+      body: 'Hi David, I saw the Boston two-family case study on your website and would love to know how you did it.',
+    },
+  },
   {
     id: 'wakefield-lease-up',
     label: 'Developer Partnership',
@@ -421,6 +451,8 @@ export default function App() {
 
   const activeCaseStudy =
     CASE_STUDIES.find((study) => study.id === activeCaseStudyId) ?? CASE_STUDIES[0];
+
+  const isTwoFamily = activeCaseStudy.id === 'boston-two-family';
 
   useEffect(() => {
     const width = 800;
@@ -863,16 +895,16 @@ export default function App() {
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 className="max-w-5xl mx-auto rounded-[40px] border border-black/8 bg-white p-6 md:p-10 lg:p-12 shadow-[0_24px_90px_rgba(0,0,0,0.06)]"
               >
-                <div className="space-y-10 md:space-y-12 text-center">
+                <div className={isTwoFamily ? 'space-y-6 md:space-y-8 text-center' : 'space-y-10 md:space-y-12 text-center'}>
                   <div className="space-y-4 max-w-3xl mx-auto">
-                    <div className="text-[10px] uppercase tracking-[0.35em] text-black/35 font-semibold">
+                    <div className={isTwoFamily ? 'text-[10px] uppercase tracking-[0.15em] text-black/60 font-semibold' : 'text-[10px] uppercase tracking-[0.35em] text-black/35 font-semibold'}>
                       {activeCaseStudy.label}
                     </div>
-                    <h3 className="text-3xl md:text-5xl font-light tracking-tight leading-[1.02]">
+                    <h3 className={isTwoFamily ? 'text-[30px] md:text-5xl font-medium tracking-tight leading-[1.08] text-balance max-w-xl mx-auto' : 'text-3xl md:text-5xl font-light tracking-tight leading-[1.02]'}>
                       {activeCaseStudy.title}
                     </h3>
-                    <p className="text-black/50 font-light leading-relaxed md:text-lg">
-                      {activeCaseStudy.audience} | {activeCaseStudy.location}
+                    <p className={isTwoFamily ? 'text-black/70 text-base md:text-2xl' : 'text-black/50 font-light leading-relaxed md:text-lg'}>
+                      {activeCaseStudy.subtitle ?? `${activeCaseStudy.audience} | ${activeCaseStudy.location}`}
                     </p>
                   </div>
 
@@ -945,6 +977,31 @@ export default function App() {
                     )}
                   </div>
 
+                  {isTwoFamily ? (
+                    <div className="max-w-4xl mx-auto space-y-6">
+                      <dl className="grid grid-cols-2 divide-x divide-black/15">
+                        {activeCaseStudy.metrics.map(({ label, value }) => (
+                          <div key={label}>
+                            <dt className="text-sm text-black/65">{label}</dt>
+                            <dd className="text-2xl md:text-3xl tracking-tight font-medium">{value}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                      <div className="border-t border-black/15 pt-6 grid md:grid-cols-2 gap-5 md:gap-10 text-left text-[15px] text-black/75 leading-relaxed">
+                        <div className="space-y-2">
+                          <h4 className="font-semibold text-black text-lg">The purchase</h4>
+                          <p>{renderText(activeCaseStudy.challenge)}</p>
+                          <p>{renderText(activeCaseStudy.solution)}</p>
+                          <p>{renderText(activeCaseStudy.results[0])}</p>
+                        </div>
+                        <div className="space-y-2">
+                          <h4 className="font-semibold text-black text-lg">First-year math</h4>
+                          {activeCaseStudy.results.slice(1).map(line => <p key={line}>{renderText(line)}</p>)}
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                  <>
                   <div className="flex flex-wrap justify-center gap-2">
                     {activeCaseStudy.metrics.map((metric) => (
                       <div
@@ -990,6 +1047,19 @@ export default function App() {
                       </ul>
                     </div>
                   </div>
+
+                  </>
+                  )}
+
+                  {activeCaseStudy.cta && (
+                    <a
+                      href={`sms:+17816001231?&body=${encodeURIComponent(activeCaseStudy.cta.body)}`}
+                      className="inline-flex items-center gap-2.5 px-6 py-3 bg-black text-white text-[10px] font-light tracking-[0.25em] uppercase hover:bg-black/80 transition-colors"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5" />
+                      {activeCaseStudy.cta.label}
+                    </a>
+                  )}
 
                   {activeCaseStudy.examples && activeCaseStudy.examples.length > 0 && (
                     <div className="space-y-5">
