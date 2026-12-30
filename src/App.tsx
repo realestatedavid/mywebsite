@@ -131,6 +131,31 @@ const TESTIMONIALS: Testimonial[] = [
 
 const CASE_STUDIES: CaseStudy[] = [
   {
+    id: 'wakefield-lease-up',
+    label: 'Developer Partnership',
+    title: 'Leasing a 16-unit Wakefield apartment building before certificates of occupancy.',
+    summary: 'For developers, lease-up is about more than filling units. It is about protecting the pro forma, compressing downtime, and turning project delivery into stabilized cash flow as quickly as possible.',
+    audience: 'Developer client',
+    location: 'Wakefield',
+    image: '/images/wakefield-16-unit.jpg',
+    secondaryImage: '/images/BB39E4E0-29C8-44C0-B695-D23E9CFBC7D6.jpg',
+    imageLabel: '16-Unit Wakefield Apartment Building',
+    imageHint: 'Wakefield 16-unit project during construction and pre-delivery lease-up.',
+    metrics: [
+      { value: '100%', label: 'Leased before CO' },
+      { value: '$590K', label: 'Annualized rental income' },
+      { value: 'No downtime', label: 'CO to cash flow' },
+      { value: '16 Units', label: 'Wakefield asset' },
+    ],
+    challenge: 'A 16-unit project that could not afford a slow lease-up. The **certificate of occupancy was delayed multiple times**, and demand had to be built before delivery with no gap between CO and stabilized cash flow.',
+    solution: 'We drove **leasing activity during active construction**, used renderings to communicate the vision before units existed, and managed tenant expectations so signed demand was ready to convert the moment the project delivered.',
+    results: [
+      '**100% leased before CO** was issued.',
+      '**$590,000 in annualized rental income** locked in before delivery.',
+      'Effectively **no downtime between CO and cash flow stabilization**.',
+    ],
+  },
+  {
     id: 'boston-two-family',
     label: 'Boston two-family · First-year plan',
     title: '$50K in annual cash flow at full occupancy.',
@@ -157,31 +182,6 @@ const CASE_STUDIES: CaseStudy[] = [
       label: 'Ask how we did it',
       body: 'Hi David, I saw the Boston two-family case study on your website and would love to know how you did it.',
     },
-  },
-  {
-    id: 'wakefield-lease-up',
-    label: 'Developer Partnership',
-    title: 'Leasing a 16-unit Wakefield apartment building before certificates of occupancy.',
-    summary: 'For developers, lease-up is about more than filling units. It is about protecting the pro forma, compressing downtime, and turning project delivery into stabilized cash flow as quickly as possible.',
-    audience: 'Developer client',
-    location: 'Wakefield',
-    image: '/images/wakefield-16-unit.jpg',
-    secondaryImage: '/images/BB39E4E0-29C8-44C0-B695-D23E9CFBC7D6.jpg',
-    imageLabel: '16-Unit Wakefield Apartment Building',
-    imageHint: 'Wakefield 16-unit project during construction and pre-delivery lease-up.',
-    metrics: [
-      { value: '100%', label: 'Leased before CO' },
-      { value: '$590K', label: 'Annualized rental income' },
-      { value: 'No downtime', label: 'CO to cash flow' },
-      { value: '16 Units', label: 'Wakefield asset' },
-    ],
-    challenge: 'A 16-unit project that could not afford a slow lease-up. The **certificate of occupancy was delayed multiple times**, and demand had to be built before delivery with no gap between CO and stabilized cash flow.',
-    solution: 'We drove **leasing activity during active construction**, used renderings to communicate the vision before units existed, and managed tenant expectations so signed demand was ready to convert the moment the project delivered.',
-    results: [
-      '**100% leased before CO** was issued.',
-      '**$590,000 in annualized rental income** locked in before delivery.',
-      'Effectively **no downtime between CO and cash flow stabilization**.',
-    ],
   },
   {
     id: 'flip-acquisition-exit',
