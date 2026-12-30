@@ -134,7 +134,7 @@ const CASE_STUDIES: CaseStudy[] = [
     id: 'boston-two-family',
     label: 'Boston two-family · First-year plan',
     title: '$50K in annual cash flow at full occupancy.',
-    subtitle: 'Nearly 100% cash‑on‑cash in year one.',
+    subtitle: 'Nearly 100% cash‑on‑cash in year one.',
     summary: '',
     audience: 'Two-family buyers',
     location: 'Boston',
@@ -903,7 +903,7 @@ export default function App() {
                     <h3 className={isTwoFamily ? 'text-[30px] md:text-5xl font-medium tracking-tight leading-[1.08] text-balance max-w-xl mx-auto' : 'text-3xl md:text-5xl font-light tracking-tight leading-[1.02]'}>
                       {activeCaseStudy.title}
                     </h3>
-                    <p className={isTwoFamily ? 'text-black/70 text-base md:text-2xl' : 'text-black/50 font-light leading-relaxed md:text-lg'}>
+                    <p className={isTwoFamily ? 'text-black/70 text-lg md:text-2xl' : 'text-black/50 font-light leading-relaxed md:text-lg'}>
                       {activeCaseStudy.subtitle ?? `${activeCaseStudy.audience} | ${activeCaseStudy.location}`}
                     </p>
                   </div>
